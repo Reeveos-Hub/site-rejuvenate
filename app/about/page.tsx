@@ -271,7 +271,7 @@ export default function AboutPage() {
           <p className="text-forest/60 mb-8" style={{ fontFamily: 'DM Sans, sans-serif', fontWeight: 300 }}>Book your consultation or explore our treatments.</p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <a
-              href="https://www.fresha.com/book-now/rejuvenate-skin-experts-8rz0nvmk/services"
+              href="https://portal.rezvo.app/book/rejuvenate-skin-experts"
               target="_blank"
               rel="noopener noreferrer"
               className="bg-forest text-cream px-8 py-4 rounded-full text-sm hover:bg-forest-light transition-all duration-300 hover:scale-105 inline-flex items-center gap-2"

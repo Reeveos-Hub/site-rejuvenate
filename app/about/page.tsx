@@ -92,7 +92,7 @@ export default function AboutPage() {
                   }}
                 >
                         <img
-                          src="https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/project-uploads/6f9045ce-602e-4a85-8039-f309467fc0c9/411A9427-Enhanced-NR-resized-1771966921157.webp?width=8000&height=8000&resize=contain"
+                          src="/ecomwebdemos/rejuvenate-website/images/clinic-foyer.jpg411A9427-Enhanced-NR-resized-1771966921157.webp?width=8000&height=8000&resize=contain"
                           alt="Natalie Price and Grace Wing - The Rejuvenate Skin Experts team"
                         className="w-full h-full object-cover"
                       />
@@ -156,10 +156,10 @@ export default function AboutPage() {
             </RevealSection>
             <div className="grid grid-cols-2 gap-4">
               {[
-                { src: 'https://www.rejuvenateskinexperts.co.uk/cdn/shop/files/Rejuvenate_foyer.jpg?v=1732209387&width=800', alt: 'Rejuvenate clinic foyer in Cardiff' },
-                { src: 'https://www.rejuvenateskinexperts.co.uk/cdn/shop/files/IMG_6044.jpg?v=1763724428&width=800', alt: 'Rejuvenate treatment room' },
-                { src: 'https://www.rejuvenateskinexperts.co.uk/cdn/shop/files/IMG_6722.jpg?v=1732383122&width=800', alt: 'Rejuvenate skin clinic interior' },
-                { src: 'https://www.rejuvenateskinexperts.co.uk/cdn/shop/files/IMG_6045.jpg?v=1732383122&width=800', alt: 'Rejuvenate clinic treatment area' },
+                { src: '/ecomwebdemos/rejuvenate-website/images/clinic-foyer.jpg', alt: 'Rejuvenate clinic foyer in Cardiff' },
+                { src: '/ecomwebdemos/rejuvenate-website/images/treatment-rf-face.jpg', alt: 'Rejuvenate treatment room' },
+                { src: '/ecomwebdemos/rejuvenate-website/images/treatment-microneedling.png', alt: 'Rejuvenate skin clinic interior' },
+                { src: '/ecomwebdemos/rejuvenate-website/images/treatment-lymphatic.jpg', alt: 'Rejuvenate clinic treatment area' },
               ].map((img, i) => (
                 <RevealSection key={i} delay={i * 80}>
                   <div className="overflow-hidden rounded-2xl aspect-square">
@@ -192,8 +192,8 @@ export default function AboutPage() {
                     <div className="overflow-hidden rounded-3xl mb-6 aspect-[3/4] max-h-[500px] relative">
                         <img
                               src={i === 0
-                                ? 'https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/project-uploads/6f9045ce-602e-4a85-8039-f309467fc0c9/image-resized-1771966638760.webp'
-                                : 'https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/project-uploads/6f9045ce-602e-4a85-8039-f309467fc0c9/image-resized-1771966658473.webp'}
+                                ? '/ecomwebdemos/rejuvenate-website/images/clinic-foyer.jpgimage-resized-1771966638760.webp'
+                                : '/ecomwebdemos/rejuvenate-website/images/clinic-foyer.jpgimage-resized-1771966658473.webp'}
                               alt={member.name}
                               className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                             />

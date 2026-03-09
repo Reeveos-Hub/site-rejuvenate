@@ -1,31 +1,13 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  output: 'export',
-  basePath: '/ecomwebdemos/rejuvenate-website',
-  trailingSlash: true,
+  // No basePath or output:export — Vercel handles deployment natively
   images: {
-    unoptimized: true,
     remotePatterns: [
-      {
-        protocol: 'https',
-        hostname: 'cdn.shopify.com',
-      },
-      {
-        protocol: 'https',
-        hostname: 'rejuvenateskinexperts.co.uk',
-      },
-      {
-        protocol: 'https',
-        hostname: 'images.unsplash.com',
-      },
-      {
-        protocol: 'https',
-        hostname: 'portal.rezvo.app',
-      },
-      {
-        protocol: 'https',
-        hostname: 'slelguoygbfzlpylpxfs.supabase.co',
-      },
+      { protocol: 'https', hostname: 'cdn.shopify.com' },
+      { protocol: 'https', hostname: 'rejuvenateskinexperts.co.uk' },
+      { protocol: 'https', hostname: 'images.unsplash.com' },
+      { protocol: 'https', hostname: 'portal.rezvo.app' },
+      { protocol: 'https', hostname: 'slelguoygbfzlpylpxfs.supabase.co' },
     ],
   },
 }

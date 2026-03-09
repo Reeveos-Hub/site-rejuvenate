@@ -144,6 +144,29 @@ function CartDrawer({ cart, onClose, onUpdate, onCheckout, checking }: {
         )}
       </div>
     </div>
+
+      {/* Order Confirmation Modal */}
+      {orderPlaced && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-sm px-4">
+          <div className="bg-white rounded-2xl p-8 max-w-sm w-full text-center shadow-2xl">
+            <div className="w-14 h-14 rounded-full bg-[#2d5a3d]/10 flex items-center justify-center mx-auto mb-4">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#2d5a3d" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <h2 className="text-xl font-semibold text-gray-900 mb-2" style={{fontFamily:'Cormorant Garamond, serif'}}>Order Received</h2>
+            <p className="text-gray-500 text-sm mb-1">Thank you for your order!</p>
+            <p className="text-gray-500 text-sm mb-6">Our team will be in touch shortly to confirm your order and arrange payment.</p>
+            <p className="text-xs text-gray-400 mb-6">📍 Wilcox House, Dunleavy Drive, Cardiff CF11 0BA<br/>📞 Available via booking portal</p>
+            <button
+              onClick={() => { setOrderPlaced(false); setCart([]); sessionStorage.removeItem('rejuvenate_cart_id') }}
+              className="w-full py-3 rounded-xl text-white text-sm font-medium"
+              style={{background:'#2d5a3d'}}
+            >
+              Continue Shopping
+            </button>
+          </div>
+        </div>
+      )}
+    </div>
   )
 }
 
@@ -238,8 +261,8 @@ export default function ShopPage() {
         if (data.payment_url)  { window.location.href = data.payment_url;  return }
       }
     } catch { /* fall through */ }
-    // Fallback — redirect to booking portal
-    window.location.href = BOOKING_URL
+    // Fallback — show order received confirmation
+    setOrderPlaced(true)
     setChecking(false)
   }, [cart])
 

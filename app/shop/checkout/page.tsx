@@ -1,6 +1,5 @@
 "use client"
 import { useState, useEffect } from 'react'
-import Link from 'next/link'
 import { ArrowLeft, Lock, CreditCard, Check, Minus, Plus, ShoppingBag } from 'lucide-react'
 
 const DEMO_CARD = '4242424242424242'
@@ -110,7 +109,7 @@ export default function CheckoutPage() {
           </div>
         </div>
         <p className="text-[#2d5a3d]/50 text-xs mb-8">A confirmation has been sent to <strong className="text-[#2d5a3d]/70">{email}</strong>.</p>
-        <Link href="/shop" className="block w-full py-3.5 rounded-full bg-[#2d5a3d] text-[#f9f3e8] text-sm text-center no-underline">Continue Shopping</a>
+        <a href="/ecomwebdemos/rejuvenate-website/shop/" className="block w-full py-3.5 rounded-full bg-[#2d5a3d] text-[#f9f3e8] text-sm text-center no-underline">Continue Shopping</a>
       </div>
     </main>
   )

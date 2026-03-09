@@ -1,6 +1,10 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  output: 'export',
+  basePath: '/ecomwebdemos/rejuvenate-website',
+  trailingSlash: true,
   images: {
+    unoptimized: true,
     remotePatterns: [
       {
         protocol: 'https',
@@ -17,6 +21,10 @@ const nextConfig = {
       {
         protocol: 'https',
         hostname: 'portal.rezvo.app',
+      },
+      {
+        protocol: 'https',
+        hostname: 'slelguoygbfzlpylpxfs.supabase.co',
       },
     ],
   },

@@ -3,7 +3,6 @@ import { useState, useEffect, useCallback } from 'react'
 import { ShoppingCart, ShoppingBag, ArrowRight, Loader2, Check, X, CreditCard, Lock, ChevronLeft } from 'lucide-react'
 import Navigation from '@/components/Navigation'
 import Footer from '@/components/Footer'
-import RevealSection from '@/components/RevealSection'
 
 const API_BASE  = 'https://portal.rezvo.app/api'
 const SLUG      = 'rejuvenate-skin-experts'
@@ -554,7 +553,7 @@ export default function ShopPage() {
 
               <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
                 {filtered.map((product, i) => (
-                  <RevealSection key={product.id} delay={i * 50}>
+                  <div>
                     <div className="group bg-cream rounded-3xl overflow-hidden border border-forest/8 hover:shadow-xl transition-all duration-500 hover:-translate-y-1">
                       <div
                         className="h-56 flex items-center justify-center relative overflow-hidden"
@@ -604,7 +603,7 @@ export default function ShopPage() {
                         </div>
                       </div>
                     </div>
-                  </RevealSection>
+                  </div>
                 ))}
               </div>
             </>
@@ -614,7 +613,7 @@ export default function ShopPage() {
 
       <section className="py-24 bg-cream-dark">
         <div className="max-w-5xl mx-auto px-6 lg:px-10">
-          <RevealSection>
+          <div>
             <div className="grid lg:grid-cols-2 gap-16 items-center">
               <div className="rounded-3xl overflow-hidden" style={{ height: '400px', background: '#E8E0D0' }}>
                 <div className="w-full h-full flex items-center justify-center text-forest/20 text-sm" style={{ fontFamily: 'DM Sans, sans-serif' }}>
@@ -644,7 +643,7 @@ export default function ShopPage() {
                 </button>
               </div>
             </div>
-          </RevealSection>
+          </div>
         </div>
       </section>
 

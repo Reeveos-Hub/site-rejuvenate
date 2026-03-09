@@ -2,34 +2,45 @@
 module.exports = {
   content: [
     './pages/**/*.{js,ts,jsx,tsx,mdx}',
-    './components/**/*.{js,ts,jsx,tsx,mdx}',
     './app/**/*.{js,ts,jsx,tsx,mdx}',
+    './components/**/*.{js,ts,jsx,tsx,mdx}',
   ],
   theme: {
     extend: {
       colors: {
-        // Core palette
-        forest:       '#1C2E1C',
-        'forest-light': '#2A3E2A',
-        cream:        '#F5F0E8',
+        'forest': '#1A2E1A',
+        'forest-light': '#243824',
+        'cream': '#F5F0E8',
         'cream-dark': '#EDE6D8',
-        'rose-gold':  '#C4A882',
-        'rose-gold-light': '#D4B892',
-        blush:        '#F0D9D0',
-        mist:         '#EAE8E4',
-        // Aliases used in components
-        'forest/60':  'rgba(28,46,28,0.6)',
-        'forest/50':  'rgba(28,46,28,0.5)',
-        'forest/40':  'rgba(28,46,28,0.4)',
-        'forest/30':  'rgba(28,46,28,0.3)',
-        'forest/20':  'rgba(28,46,28,0.2)',
-        'forest/10':  'rgba(28,46,28,0.1)',
-        'forest/8':   'rgba(28,46,28,0.08)',
+        'rose-gold': '#C4A882',
+        'rose-gold-light': '#D4BC9A',
+        'blush': '#F0D9D0',
+        'ink': '#1A1A1A',
+        'mist': '#F8F5F0',
       },
       fontFamily: {
-        serif:  ['Cormorant Garamond', 'Georgia', 'serif'],
-        sans:   ['DM Sans', 'system-ui', 'sans-serif'],
-        script: ['Dancing Script', 'cursive'],
+        serif: ['var(--font-cormorant)', 'Cormorant Garamond', 'Georgia', 'serif'],
+        sans: ['var(--font-dm-sans)', 'DM Sans', 'Inter', 'sans-serif'],
+        script: ['var(--font-dancing)', 'cursive'],
+      },
+      borderRadius: {
+        'oval': '50%',
+        '4xl': '2rem',
+        '5xl': '3rem',
+      },
+      animation: {
+        'fade-up': 'fadeUp 0.7s ease-out forwards',
+        'fade-in': 'fadeIn 0.7s ease-out forwards',
+      },
+      keyframes: {
+        fadeUp: {
+          '0%': { opacity: '0', transform: 'translateY(30px)' },
+          '100%': { opacity: '1', transform: 'translateY(0)' },
+        },
+        fadeIn: {
+          '0%': { opacity: '0' },
+          '100%': { opacity: '1' },
+        },
       },
     },
   },

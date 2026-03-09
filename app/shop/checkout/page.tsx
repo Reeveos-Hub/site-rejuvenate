@@ -71,9 +71,9 @@ export default function CheckoutPage() {
         </div>
         <h2 className="text-2xl text-[#2d5a3d] mb-2" style={{fontFamily:'Cormorant Garamond, serif',fontWeight:400}}>Your basket is empty</h2>
         <p className="text-[#2d5a3d]/50 text-sm mb-8">Add some products before checking out.</p>
-        <Link href="/shop" className="inline-flex items-center gap-2 bg-[#2d5a3d] text-[#f9f3e8] px-6 py-3 rounded-full text-sm no-underline">
+        <a href="/ecomwebdemos/rejuvenate-website/shop/" className="inline-flex items-center gap-2 bg-[#2d5a3d] text-[#f9f3e8] px-6 py-3 rounded-full text-sm no-underline">
           <ArrowLeft size={14}/> Back to Shop
-        </Link>
+        </a>
       </div>
     </main>
   )
@@ -110,7 +110,7 @@ export default function CheckoutPage() {
           </div>
         </div>
         <p className="text-[#2d5a3d]/50 text-xs mb-8">A confirmation has been sent to <strong className="text-[#2d5a3d]/70">{email}</strong>.</p>
-        <Link href="/shop" className="block w-full py-3.5 rounded-full bg-[#2d5a3d] text-[#f9f3e8] text-sm text-center no-underline">Continue Shopping</Link>
+        <Link href="/shop" className="block w-full py-3.5 rounded-full bg-[#2d5a3d] text-[#f9f3e8] text-sm text-center no-underline">Continue Shopping</a>
       </div>
     </main>
   )
@@ -120,9 +120,9 @@ export default function CheckoutPage() {
       {/* Header */}
       <div className="border-b border-[#e8e2d9] bg-[#faf9f6] sticky top-0 z-10">
         <div className="max-w-5xl mx-auto px-6 py-4 flex items-center justify-between">
-          <Link href="/shop" className="flex items-center gap-2 text-[#2d5a3d]/60 hover:text-[#2d5a3d] no-underline text-sm">
+          <a href="/ecomwebdemos/rejuvenate-website/shop/" className="flex items-center gap-2 text-[#2d5a3d]/60 hover:text-[#2d5a3d] no-underline text-sm">
             <ArrowLeft size={16}/> Back to shop
-          </Link>
+          </a>
           <p style={{fontFamily:'Cormorant Garamond, serif',fontSize:'1.1rem',color:'#2d5a3d',fontWeight:400,margin:0}}>Rejuvenate Skin Experts</p>
           <div className="flex items-center gap-1.5 text-xs" style={{color:'rgba(45,90,61,0.4)'}}>
             <Lock size={11}/> Secure checkout

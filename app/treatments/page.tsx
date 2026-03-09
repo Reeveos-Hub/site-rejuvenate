@@ -263,7 +263,7 @@ export default function TreatmentsPage() {
                     <div className="flex items-center justify-between border-t border-forest/8 pt-4">
                       <span className="font-serif text-forest text-xl" style={{ fontFamily: 'Cormorant Garamond, serif', fontWeight: 500 }}>{t.price}</span>
                       <a
-                        href="https://www.fresha.com/book-now/rejuvenate-skin-experts-8rz0nvmk/services"
+                        href="https://portal.rezvo.app/book/rejuvenate-skin-experts"
                         target="_blank"
                         rel="noopener noreferrer"
                         className="bg-forest text-cream px-4 py-2 rounded-full text-xs hover:bg-forest-light transition-colors inline-flex items-center gap-1"

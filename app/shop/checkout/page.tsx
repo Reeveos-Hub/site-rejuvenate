@@ -8,7 +8,7 @@ const SLUG      = 'rejuvenate-skin-experts'
 
 const formatPrice = (p: number) => `£${(p/100).toFixed(2)}`
 const formatCard  = (v: string) => v.replace(/\D/g,'').slice(0,16).replace(/(.{4})/g,'$1 ').trim()
-const formatExpiry= (v: string) => { const d=v.replace(/\D/g,'').slice(0,4); return d.length>2?d.slice(0,2)+'/'+d.slice(2):d }
+const formatExpiry= (v: string) => { const d=v.replace(/\D/g,'').slice(0,4); return d.length>2?d.slice(0,2)+' / '+d.slice(2):d }
 
 interface CartItem { id:string; name:string; brand:string; price:number; qty:number; image?:string }
 
@@ -45,7 +45,7 @@ export default function CheckoutPage() {
     setError('')
     const rawCard = cardNum.replace(/\s/g,'')
     if (rawCard !== DEMO_CARD) { setError('Card declined. Use demo card: 4242 4242 4242 4242'); return }
-    if (expiry.length < 5) { setError('Invalid expiry date.'); return }
+    if (expiry.replace(/\D/g,'').length < 4) { setError('Invalid expiry date.'); return }
     if (cvv.length < 3)    { setError('Invalid CVV.'); return }
     setStep('processing')
     try {
@@ -193,7 +193,7 @@ export default function CheckoutPage() {
                     {cardNum.replace(/\s/g,'').length===16 && cardNum.replace(/\s/g,'')===DEMO_CARD && <Check size={14} className="text-emerald-500"/>}
                   </div>
                   <div className="flex">
-                    <input value={expiry} onChange={e=>setExpiry(formatExpiry(e.target.value))} placeholder="MM / YY" maxLength={5}
+                    <input value={expiry} onChange={e=>setExpiry(formatExpiry(e.target.value))} placeholder="MM / YY" maxLength={7}
                       className="flex-1 px-4 py-3.5 text-sm focus:outline-none bg-transparent border-r border-[#e8e2d9]" style={{color:'#2d5a3d'}}/>
                     <input value={cvv} onChange={e=>setCvv(e.target.value.replace(/\D/g,'').slice(0,3))} placeholder="CVV" maxLength={3}
                       className="w-24 px-4 py-3.5 text-sm focus:outline-none bg-transparent" style={{color:'#2d5a3d'}}/>

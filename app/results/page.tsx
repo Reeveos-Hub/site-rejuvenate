@@ -107,7 +107,7 @@ export default function ResultsPage() {
           </h2>
           <p className="text-cream/60 mb-8" style={{ fontFamily: 'DM Sans, sans-serif', fontWeight: 300 }}>Begin with an AI Skin Consultation — the smart starting point for your skin journey.</p>
           <a
-            href="https://www.fresha.com/book-now/rejuvenate-skin-experts-8rz0nvmk/services"
+            href="https://portal.rezvo.app/book/rejuvenate-skin-experts"
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 bg-rose-gold text-forest px-10 py-4 rounded-full text-sm hover:bg-rose-gold-light transition-all duration-300 hover:scale-105"

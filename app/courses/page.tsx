@@ -191,9 +191,7 @@ export default function CoursesPage() {
                     <div className="flex items-center justify-between border-t border-forest/8 pt-4">
                       <span className="font-serif text-forest text-2xl" style={{ fontFamily: 'Cormorant Garamond, serif', fontWeight: 500 }}>{course.price}</span>
                       <a
-                        href="https://www.rejuvenateskinexperts.co.uk"
-                        target="_blank"
-                        rel="noopener noreferrer"
+                        href="/ecomwebdemos/rejuvenate-website/contact/"
                         className="bg-forest text-cream px-5 py-2 rounded-full text-xs hover:bg-forest-light transition-colors inline-flex items-center gap-1"
                         style={{ fontFamily: 'DM Sans, sans-serif' }}
                       >

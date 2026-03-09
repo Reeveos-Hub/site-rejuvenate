@@ -100,51 +100,54 @@ function CartDrawer({ cart, onClose, onUpdate, onCheckout, checking }: {
   )
 }
 
-// ── Checkout Modal ───────────────────────────────────────────────────────────
-function CheckoutModal({ cart, onClose, onSuccess }: {
+// ── Checkout Modal — two-step: (1) order + details  (2) payment ───────────────
+function CheckoutModal({ cart: initialCart, onClose, onSuccess }: {
   cart: CartItem[]
   onClose: ()=>void
   onSuccess: (orderNum:string)=>void
 }){
-  const total = cart.reduce((s,i)=>s+i.price*i.qty,0)
-  const [step, setStep] = useState<'details'|'processing'|'done'>('details')
+  const [localCart, setLocalCart] = useState<CartItem[]>(initialCart)
+  const total = localCart.reduce((s,i)=>s+i.price*i.qty,0)
+
+  // steps: 'bag' → 'payment' → 'processing' → 'done'
+  const [step, setStep] = useState<'bag'|'payment'|'processing'|'done'>('bag')
+
+  // Step 1 fields
   const [name,setName]       = useState('')
   const [email,setEmail]     = useState('')
   const [address,setAddress] = useState('')
+
+  // Step 2 fields
   const [cardNum,setCardNum] = useState('')
   const [expiry,setExpiry]   = useState('')
   const [cvv,setCvv]         = useState('')
+
   const [error,setError]     = useState('')
   const [orderNum,setOrderNum] = useState('')
 
+  const updateQty = (id: string, qty: number) => {
+    if (qty <= 0) setLocalCart(p => p.filter(i => i.id !== id))
+    else setLocalCart(p => p.map(i => i.id === id ? { ...i, qty } : i))
+  }
+
+  const canContinue = name.trim() && email.trim() && address.trim()
+
   const handlePay = async () => {
     setError('')
-    if(!name||!email||!address){ setError('Please fill in all personal details.'); return }
     if(!cardNum||!expiry||!cvv){ setError('Please fill in your card details.'); return }
     const rawCard = cardNum.replace(/\s/g,'')
-    if(rawCard !== DEMO_CARD){ setError('Card declined. Use demo card: 4242 4242 4242 4242'); return }
+    if(rawCard !== DEMO_CARD){ setError('Card declined. Use the demo card shown below.'); return }
     if(expiry.length < 5){ setError('Invalid expiry date.'); return }
     if(cvv.length < 3){ setError('Invalid CVV.'); return }
-
     setStep('processing')
-
-    // Post order to backend
     try {
       const cartId = getCartId()
       await fetch(`${API_BASE}/shop/public/${SLUG}/checkout`, {
         method:'POST',
         headers:{'Content-Type':'application/json'},
-        body: JSON.stringify({
-          cart_id: cartId,
-          customer: { name, email },
-          shipping: { address },
-          payment_method: 'demo',
-          fulfilment_method: 'shipping',
-        })
+        body: JSON.stringify({ cart_id: cartId, customer: { name, email }, shipping: { address }, payment_method: 'demo', fulfilment_method: 'shipping' })
       })
     } catch { /* backend optional for demo */ }
-
-    // Simulate processing delay
     await new Promise(r=>setTimeout(r,2800))
     const num = 'RJ-'+Math.floor(100000+Math.random()*900000)
     setOrderNum(num)
@@ -152,102 +155,171 @@ function CheckoutModal({ cart, onClose, onSuccess }: {
     onSuccess(num)
   }
 
-  return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm px-4" onClick={onClose}>
-      <div className="bg-white rounded-3xl w-full max-w-lg shadow-2xl overflow-hidden" onClick={e=>e.stopPropagation()}>
+  const headerLabel = step === 'bag' ? 'Your Basket' : step === 'payment' ? 'Payment' : step === 'processing' ? 'Processing...' : 'Order Confirmed'
 
-        {/* Processing overlay */}
+  return (
+    <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/50 backdrop-blur-sm" onClick={onClose}>
+      <div
+        className="bg-white w-full sm:rounded-3xl sm:max-w-lg shadow-2xl overflow-hidden flex flex-col"
+        style={{maxHeight:'92vh'}}
+        onClick={e=>e.stopPropagation()}
+      >
+
+        {/* ── PROCESSING ── */}
         {step==='processing' && (
-          <div className="p-12 flex flex-col items-center justify-center min-h-[400px]">
-            <div className="w-16 h-16 rounded-full border-4 border-forest/20 border-t-forest animate-spin mb-6"/>
+          <div className="p-16 flex flex-col items-center justify-center flex-1">
+            <div className="w-14 h-14 rounded-full border-4 border-forest/20 border-t-forest animate-spin mb-6"/>
             <p className="text-forest font-serif text-2xl mb-2" style={{fontFamily:'Cormorant Garamond, serif'}}>Processing payment...</p>
             <p className="text-forest/50 text-sm" style={{fontFamily:'DM Sans, sans-serif'}}>Please wait, do not refresh.</p>
           </div>
         )}
 
-        {/* Success */}
+        {/* ── DONE ── */}
         {step==='done' && (
-          <div className="p-10 flex flex-col items-center justify-center min-h-[400px] text-center">
+          <div className="p-10 flex flex-col items-center text-center flex-1">
             <div className="w-16 h-16 rounded-full bg-[#2d5a3d]/10 flex items-center justify-center mb-5">
               <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#2d5a3d" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
             </div>
             <h2 className="font-serif text-forest text-2xl mb-2" style={{fontFamily:'Cormorant Garamond, serif',fontWeight:500}}>Order Confirmed</h2>
-            <p className="text-forest/50 text-sm mb-1" style={{fontFamily:'DM Sans, sans-serif'}}>Thank you, {name.split(' ')[0]}!</p>
-            <p className="text-forest/40 text-xs mb-4" style={{fontFamily:'DM Sans, sans-serif'}}>Order reference: <span className="font-medium text-forest/70">{orderNum}</span></p>
-            <p className="text-forest/50 text-sm mb-6" style={{fontFamily:'DM Sans, sans-serif'}}>A confirmation has been sent to <strong>{email}</strong>.</p>
-            <div className="bg-[#f9f6f1] rounded-2xl p-4 w-full mb-6 text-left space-y-1">
-              {cart.map(i=>(
+            <p className="text-forest/60 text-sm mb-1" style={{fontFamily:'DM Sans, sans-serif'}}>Thank you, {name.split(' ')[0]}!</p>
+            <p className="text-forest/40 text-xs mb-5" style={{fontFamily:'DM Sans, sans-serif'}}>Ref: <span className="font-semibold text-forest/60">{orderNum}</span></p>
+            <div className="bg-[#f9f6f1] rounded-2xl p-4 w-full mb-6 text-left space-y-2">
+              {localCart.map(i=>(
                 <div key={i.id} className="flex justify-between text-sm">
                   <span className="text-forest/70" style={{fontFamily:'DM Sans, sans-serif'}}>{i.name} ×{i.qty}</span>
                   <span className="text-forest font-medium" style={{fontFamily:'DM Sans, sans-serif'}}>{formatPrice(i.price*i.qty)}</span>
                 </div>
               ))}
-              <div className="border-t border-forest/10 mt-2 pt-2 flex justify-between font-semibold">
-                <span className="text-forest text-sm" style={{fontFamily:'DM Sans, sans-serif'}}>Total paid</span>
-                <span className="text-forest" style={{fontFamily:'Cormorant Garamond, serif',fontSize:'1.1rem'}}>{formatPrice(total)}</span>
+              <div className="border-t border-forest/10 pt-2 flex justify-between">
+                <span className="text-forest text-sm font-semibold" style={{fontFamily:'DM Sans, sans-serif'}}>Total paid</span>
+                <span className="text-forest font-semibold" style={{fontFamily:'Cormorant Garamond, serif',fontSize:'1.1rem'}}>{formatPrice(total)}</span>
               </div>
             </div>
+            <p className="text-forest/40 text-xs mb-6" style={{fontFamily:'DM Sans, sans-serif'}}>Confirmation sent to {email}</p>
             <button onClick={onClose} className="w-full py-3.5 rounded-full text-white text-sm tracking-wide" style={{background:'#2d5a3d',fontFamily:'DM Sans, sans-serif'}}>
               Continue Shopping
             </button>
           </div>
         )}
 
-        {/* Details form */}
-        {step==='details' && (
+        {/* ── STEP 1: BAG + DETAILS ── */}
+        {step==='bag' && (
           <>
-            <div className="px-8 pt-8 pb-0 flex items-center justify-between">
-              <h2 className="font-serif text-forest text-2xl" style={{fontFamily:'Cormorant Garamond, serif',fontWeight:500}}>Checkout</h2>
+            <div className="px-6 pt-6 pb-4 flex items-center justify-between border-b border-forest/10 flex-shrink-0">
+              <h2 className="font-serif text-forest text-xl" style={{fontFamily:'Cormorant Garamond, serif',fontWeight:500}}>Your Basket</h2>
               <button onClick={onClose} className="text-forest/30 hover:text-forest transition-colors"><X size={20}/></button>
             </div>
 
-            <div className="px-8 py-6 space-y-5 max-h-[75vh] overflow-y-auto">
-              {/* Order summary strip */}
-              <div className="bg-[#f9f6f1] rounded-2xl p-4 space-y-1">
-                {cart.map(i=>(
+            <div className="flex-1 overflow-y-auto px-6 py-5 space-y-6">
+
+              {/* Cart items — editable qty */}
+              <div className="space-y-3">
+                {localCart.length === 0 && (
+                  <p className="text-center text-forest/40 py-8 text-sm" style={{fontFamily:'DM Sans, sans-serif'}}>Your basket is empty</p>
+                )}
+                {localCart.map(item=>(
+                  <div key={item.id} className="flex items-center gap-4 bg-[#f9f6f1] rounded-2xl px-4 py-3">
+                    <div className="w-12 h-12 rounded-xl flex-shrink-0" style={{background:item.color}}/>
+                    <div className="flex-1 min-w-0">
+                      <p className="text-forest text-sm font-medium leading-tight truncate" style={{fontFamily:'DM Sans, sans-serif'}}>{item.name}</p>
+                      <p className="text-forest/50 text-xs mt-0.5" style={{fontFamily:'DM Sans, sans-serif'}}>{item.range}</p>
+                      <p className="text-forest font-medium text-sm mt-1" style={{fontFamily:'Cormorant Garamond, serif'}}>{formatPrice(item.price)}</p>
+                    </div>
+                    <div className="flex items-center gap-2 flex-shrink-0">
+                      <button onClick={()=>updateQty(item.id,item.qty-1)} className="w-7 h-7 rounded-full border border-forest/20 flex items-center justify-center text-forest/60 hover:border-forest hover:text-forest transition-colors text-sm">−</button>
+                      <span className="w-5 text-center text-forest text-sm font-medium" style={{fontFamily:'DM Sans, sans-serif'}}>{item.qty}</span>
+                      <button onClick={()=>updateQty(item.id,item.qty+1)} className="w-7 h-7 rounded-full border border-forest/20 flex items-center justify-center text-forest/60 hover:border-forest hover:text-forest transition-colors text-sm">+</button>
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+              {/* Order total */}
+              {localCart.length > 0 && (
+                <div className="flex justify-between items-center py-2 border-t border-forest/10">
+                  <span className="text-forest/60 text-sm" style={{fontFamily:'DM Sans, sans-serif'}}>Subtotal</span>
+                  <span className="text-forest font-semibold" style={{fontFamily:'Cormorant Garamond, serif',fontSize:'1.2rem'}}>{formatPrice(total)}</span>
+                </div>
+              )}
+
+              {/* Your details */}
+              {localCart.length > 0 && (
+                <div>
+                  <p className="text-forest text-xs tracking-widest uppercase mb-3" style={{fontFamily:'DM Sans, sans-serif'}}>Your Details</p>
+                  <div className="space-y-3">
+                    <input value={name} onChange={e=>setName(e.target.value)} placeholder="Full name *"
+                      className="w-full border border-forest/20 rounded-xl px-4 py-3 text-sm text-forest placeholder:text-forest/30 focus:outline-none focus:border-forest transition-colors"
+                      style={{fontFamily:'DM Sans, sans-serif'}}/>
+                    <input value={email} onChange={e=>setEmail(e.target.value)} placeholder="Email address *" type="email"
+                      className="w-full border border-forest/20 rounded-xl px-4 py-3 text-sm text-forest placeholder:text-forest/30 focus:outline-none focus:border-forest transition-colors"
+                      style={{fontFamily:'DM Sans, sans-serif'}}/>
+                    <input value={address} onChange={e=>setAddress(e.target.value)} placeholder="Delivery address *"
+                      className="w-full border border-forest/20 rounded-xl px-4 py-3 text-sm text-forest placeholder:text-forest/30 focus:outline-none focus:border-forest transition-colors"
+                      style={{fontFamily:'DM Sans, sans-serif'}}/>
+                  </div>
+                </div>
+              )}
+            </div>
+
+            {localCart.length > 0 && (
+              <div className="px-6 pb-6 pt-4 border-t border-forest/10 flex-shrink-0 space-y-2">
+                <button
+                  onClick={() => { if(canContinue) setStep('payment') }}
+                  disabled={!canContinue}
+                  className="w-full py-4 rounded-full text-sm tracking-wide flex items-center justify-center gap-2 transition-all"
+                  style={{background: canContinue ? '#2d5a3d' : '#d1d5db', color: canContinue ? '#fff' : '#9ca3af', fontFamily:'DM Sans, sans-serif', cursor: canContinue ? 'pointer' : 'not-allowed'}}>
+                  Continue to Payment <ArrowRight size={14}/>
+                </button>
+                {!canContinue && <p className="text-center text-forest/40 text-xs" style={{fontFamily:'DM Sans, sans-serif'}}>Fill in your details above to continue</p>}
+              </div>
+            )}
+          </>
+        )}
+
+        {/* ── STEP 2: PAYMENT ── */}
+        {step==='payment' && (
+          <>
+            <div className="px-6 pt-6 pb-4 flex items-center gap-3 border-b border-forest/10 flex-shrink-0">
+              <button onClick={()=>setStep('bag')} className="text-forest/40 hover:text-forest transition-colors">
+                <ChevronLeft size={20}/>
+              </button>
+              <h2 className="font-serif text-forest text-xl flex-1" style={{fontFamily:'Cormorant Garamond, serif',fontWeight:500}}>Payment</h2>
+              <button onClick={onClose} className="text-forest/30 hover:text-forest transition-colors"><X size={20}/></button>
+            </div>
+
+            <div className="flex-1 overflow-y-auto px-6 py-5 space-y-5">
+
+              {/* Order summary (read-only) */}
+              <div className="bg-[#f9f6f1] rounded-2xl p-4 space-y-1.5">
+                <p className="text-forest text-xs tracking-widest uppercase mb-3" style={{fontFamily:'DM Sans, sans-serif'}}>Order Summary</p>
+                {localCart.map(i=>(
                   <div key={i.id} className="flex justify-between text-sm">
                     <span className="text-forest/70" style={{fontFamily:'DM Sans, sans-serif'}}>{i.name} ×{i.qty}</span>
                     <span className="text-forest font-medium" style={{fontFamily:'DM Sans, sans-serif'}}>{formatPrice(i.price*i.qty)}</span>
                   </div>
                 ))}
-                <div className="border-t border-forest/10 mt-2 pt-2 flex justify-between font-semibold">
-                  <span className="text-forest text-sm" style={{fontFamily:'DM Sans, sans-serif'}}>Total</span>
-                  <span className="text-forest" style={{fontFamily:'Cormorant Garamond, serif',fontSize:'1.1rem'}}>{formatPrice(total)}</span>
+                <div className="border-t border-forest/10 pt-2 flex justify-between">
+                  <span className="text-forest text-sm font-semibold" style={{fontFamily:'DM Sans, sans-serif'}}>Total</span>
+                  <span className="text-forest font-semibold" style={{fontFamily:'Cormorant Garamond, serif',fontSize:'1.15rem'}}>{formatPrice(total)}</span>
                 </div>
               </div>
 
-              {/* Personal details */}
-              <div>
-                <p className="text-forest text-xs tracking-widest uppercase mb-3" style={{fontFamily:'DM Sans, sans-serif'}}>Your Details</p>
-                <div className="space-y-3">
-                  <input value={name} onChange={e=>setName(e.target.value)} placeholder="Full name"
-                    className="w-full border border-forest/20 rounded-xl px-4 py-3 text-sm text-forest placeholder:text-forest/30 focus:outline-none focus:border-forest transition-colors"
-                    style={{fontFamily:'DM Sans, sans-serif'}}/>
-                  <input value={email} onChange={e=>setEmail(e.target.value)} placeholder="Email address" type="email"
-                    className="w-full border border-forest/20 rounded-xl px-4 py-3 text-sm text-forest placeholder:text-forest/30 focus:outline-none focus:border-forest transition-colors"
-                    style={{fontFamily:'DM Sans, sans-serif'}}/>
-                  <input value={address} onChange={e=>setAddress(e.target.value)} placeholder="Delivery address"
-                    className="w-full border border-forest/20 rounded-xl px-4 py-3 text-sm text-forest placeholder:text-forest/30 focus:outline-none focus:border-forest transition-colors"
-                    style={{fontFamily:'DM Sans, sans-serif'}}/>
-                </div>
-              </div>
-
-              {/* Card details */}
+              {/* Card input */}
               <div>
                 <p className="text-forest text-xs tracking-widest uppercase mb-3" style={{fontFamily:'DM Sans, sans-serif'}}>Card Details</p>
                 <div className="border border-forest/20 rounded-2xl overflow-hidden">
-                  <div className="px-4 py-3 border-b border-forest/10 flex items-center gap-3">
-                    <CreditCard size={16} className="text-forest/40"/>
+                  <div className="px-4 py-3.5 border-b border-forest/10 flex items-center gap-3">
+                    <CreditCard size={16} className="text-forest/40 flex-shrink-0"/>
                     <input
                       value={cardNum}
                       onChange={e=>setCardNum(formatCard(e.target.value))}
                       placeholder="Card number"
                       className="flex-1 text-sm text-forest placeholder:text-forest/30 focus:outline-none bg-transparent"
-                      style={{fontFamily:'DM Sans, sans-serif', letterSpacing:'0.05em'}}
+                      style={{fontFamily:'DM Sans, sans-serif', letterSpacing:'0.08em'}}
                       maxLength={19}
                     />
                     {cardNum.replace(/\s/g,'').length===16 && cardNum.replace(/\s/g,'')===DEMO_CARD && (
-                      <Check size={14} className="text-emerald-500"/>
+                      <Check size={14} className="text-emerald-500 flex-shrink-0"/>
                     )}
                   </div>
                   <div className="flex">
@@ -255,7 +327,7 @@ function CheckoutModal({ cart, onClose, onSuccess }: {
                       value={expiry}
                       onChange={e=>setExpiry(formatExpiry(e.target.value))}
                       placeholder="MM / YY"
-                      className="flex-1 px-4 py-3 text-sm text-forest placeholder:text-forest/30 focus:outline-none bg-transparent border-r border-forest/10"
+                      className="flex-1 px-4 py-3.5 text-sm text-forest placeholder:text-forest/30 focus:outline-none bg-transparent border-r border-forest/10"
                       style={{fontFamily:'DM Sans, sans-serif'}}
                       maxLength={5}
                     />
@@ -263,15 +335,16 @@ function CheckoutModal({ cart, onClose, onSuccess }: {
                       value={cvv}
                       onChange={e=>setCvv(e.target.value.replace(/\D/g,'').slice(0,3))}
                       placeholder="CVV"
-                      className="w-24 px-4 py-3 text-sm text-forest placeholder:text-forest/30 focus:outline-none bg-transparent"
+                      className="w-24 px-4 py-3.5 text-sm text-forest placeholder:text-forest/30 focus:outline-none bg-transparent"
                       style={{fontFamily:'DM Sans, sans-serif'}}
                       maxLength={3}
                     />
                   </div>
                 </div>
-                <p className="text-forest/40 text-xs mt-2 flex items-center gap-1" style={{fontFamily:'DM Sans, sans-serif'}}>
-                  <Lock size={10}/> Demo card: 4242 4242 4242 4242 · Any expiry · Any CVV
-                </p>
+                <div className="mt-2 flex items-center gap-1.5 bg-amber-50 border border-amber-200/60 rounded-xl px-3 py-2">
+                  <Lock size={10} className="text-amber-600 flex-shrink-0"/>
+                  <p className="text-amber-700 text-xs" style={{fontFamily:'DM Sans, sans-serif'}}>Demo card: <span className="font-semibold tracking-wider">4242 4242 4242 4242</span> · Any expiry · Any CVV</p>
+                </div>
               </div>
 
               {error && (
@@ -279,7 +352,9 @@ function CheckoutModal({ cart, onClose, onSuccess }: {
                   {error}
                 </div>
               )}
+            </div>
 
+            <div className="px-6 pb-6 pt-4 border-t border-forest/10 flex-shrink-0">
               <button onClick={handlePay}
                 className="w-full py-4 rounded-full text-white text-sm tracking-wide flex items-center justify-center gap-2 hover:opacity-90 transition-opacity"
                 style={{background:'#2d5a3d',fontFamily:'DM Sans, sans-serif'}}>
@@ -288,6 +363,7 @@ function CheckoutModal({ cart, onClose, onSuccess }: {
             </div>
           </>
         )}
+
       </div>
     </div>
   )

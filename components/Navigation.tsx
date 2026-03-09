@@ -45,19 +45,12 @@ export default function Navigation({ darkHero = false }: { darkHero?: boolean })
       >
         <div className="max-w-7xl mx-auto px-6 lg:px-10 flex items-center justify-between">
           {/* Logo */}
-          <Link href="/" className="flex flex-col leading-none group">
-              <span
-                className={`font-serif text-xl tracking-wide transition-colors duration-500 ${showLight ? 'text-cream' : 'text-forest'}`}
-                style={{ fontFamily: 'Cormorant Garamond, serif', fontWeight: 500 }}
-              >
-                Rejuvenate
-              </span>
-              <span
-                className={`text-xs tracking-[0.25em] uppercase mt-0.5 transition-colors duration-500 ${showLight ? 'text-cream/70' : 'text-rose-gold'}`}
-                style={{ fontFamily: 'DM Sans, sans-serif', fontWeight: 300 }}
-              >
-                Skin Experts
-              </span>
+          <Link href="/" className="flex items-center gap-3 group">
+            <img
+              src="/images/logo.png"
+              alt="Rejuvenate Skin Experts"
+              className={`h-10 w-auto transition-opacity duration-500 ${showLight ? 'brightness-0 invert' : ''}`}
+            />
           </Link>
 
           {/* Desktop Nav */}

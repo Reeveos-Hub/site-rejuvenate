@@ -21,14 +21,14 @@ function RevealSection({ children, className, delay = 0 }: { children: React.Rea
 }
 
 const results = [
-  { name: 'Sian', concern: 'Active Acne Scarring', plan: '6 treatments · 20 weeks', treatment: 'Microneedling', color: '#F0D9D0' },
-  { name: 'Katie', concern: 'Rosacea Congestion', plan: '8 treatments · 20 weeks', treatment: 'Microneedling + Lymphatic', color: '#EDE6D8' },
-  { name: 'Grace', concern: 'Hormonal Acne', plan: '3 treatments · 6 weeks', treatment: 'Microneedling', color: '#E8E0D0' },
-  { name: 'Sophie', concern: 'Uneven Complexion', plan: '3 treatments · 10 weeks', treatment: 'Lymphatic Lift', color: '#F0D9D0' },
-  { name: 'Client', concern: 'Deep Pigmentation', plan: '4 treatments · 12 weeks', treatment: 'Chemical Peel Course', color: '#EDE6D8' },
-  { name: 'Client', concern: 'Skin Laxity', plan: '3 treatments · 10 weeks', treatment: 'RF Microneedling', color: '#F5F0E8' },
-  { name: 'Client', concern: 'Post-Acne Marks', plan: '5 treatments · 15 weeks', treatment: 'Microneedling + Exosomes', color: '#F0D9D0' },
-  { name: 'Client', concern: 'Fine Lines', plan: '4 treatments · 16 weeks', treatment: 'RF Microneedling', color: '#E8E0D0' },
+  { name: 'Sian', concern: 'Active Acne Scarring', plan: '6 treatments · 20 weeks', treatment: 'Microneedling', img: '/images/results-sian.png' },
+  { name: 'Katie', concern: 'Rosacea Congestion', plan: '8 treatments · 20 weeks', treatment: 'Microneedling + Lymphatic', img: '/images/results-katie.jpg' },
+  { name: 'Grace', concern: 'Hormonal Acne', plan: '3 treatments · 6 weeks', treatment: 'Microneedling', img: '/images/results-grace.jpg' },
+  { name: 'Sophie', concern: 'Uneven Complexion', plan: '3 treatments · 10 weeks', treatment: 'Lymphatic Lift', img: '/images/results-sophie.jpg' },
+  { name: 'Katie', concern: 'Rosacea · 12-month progression', plan: '8 treatments · 12 months', treatment: 'Microneedling + Lymphatic', img: '/images/results-katie2.jpg' },
+  { name: 'Client', concern: 'Skin Laxity', plan: '3 treatments · 10 weeks', treatment: 'RF Microneedling', img: '/images/treatment-rf-face.jpg' },
+  { name: 'Client', concern: 'Post-Acne Marks', plan: '5 treatments · 15 weeks', treatment: 'Microneedling + Exosomes', img: '/images/treatment-microneedling.png' },
+  { name: 'Client', concern: 'Fine Lines', plan: '4 treatments · 16 weeks', treatment: 'RF Microneedling', img: '/images/treatment-rf-body.jpg' },
 ]
 
 export default function ResultsPage() {
@@ -67,18 +67,13 @@ export default function ResultsPage() {
                     {/* Before/After frame */}
                     <div
                       className="relative overflow-hidden mb-5 hover:shadow-xl transition-all duration-500 rounded-2xl sm:rounded-3xl"
-                      style={{ height: 'min(320px, 55vw)', background: r.color }}
+                      style={{ height: 'min(320px, 55vw)' }}
                     >
-                    <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 px-6">
-                      <div className="flex gap-2 w-full">
-                        <div className="flex-1 rounded-xl bg-forest/10 flex items-center justify-center" style={{ height: '140px' }}>
-                          <span className="text-forest/30 text-xs" style={{ fontFamily: 'DM Sans, sans-serif' }}>Before</span>
-                        </div>
-                        <div className="flex-1 rounded-xl bg-forest/20 flex items-center justify-center" style={{ height: '140px' }}>
-                          <span className="text-forest/40 text-xs" style={{ fontFamily: 'DM Sans, sans-serif' }}>After</span>
-                        </div>
-                      </div>
-                    </div>
+                    <img
+                      src={r.img}
+                      alt={`${r.name} - ${r.concern} before and after`}
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    />
                     <div className="absolute inset-0 bg-forest/0 group-hover:bg-forest/5 transition-colors duration-500" />
                   </div>
                   <div className="text-center px-2">

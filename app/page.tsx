@@ -175,7 +175,7 @@ export default function HomePage() {
                 }}
               >
                 <img
-                  src="https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?w=800&q=80"
+                  src="/images/team-hero.jpg"
                   alt="Premium skin treatment at Rejuvenate Skin Experts Cardiff"
                   className="w-full h-full object-cover"
                 />
@@ -265,7 +265,7 @@ export default function HomePage() {
                       }}
                     >
                       <img
-                        src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=800&q=80"
+                        src="/images/treatment-lymphatic.jpg"
                         alt="Luxury Lymphatic Lift Facial"
                       className="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
                     />
@@ -334,7 +334,7 @@ export default function HomePage() {
                       }}
                     >
                       <img
-                        src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=800&q=80&crop=faces&fit=crop"
+                        src="/images/treatment-microneedling.png"
                         alt="Microneedling Facial Cardiff"
                         className="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
                       />
@@ -355,7 +355,7 @@ export default function HomePage() {
                     }}
                   >
                     <img
-                      src="https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?w=800&q=80"
+                      src="/images/treatment-rf-face.jpg"
                       alt="RF Microneedling Cardiff"
                       className="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
                     />
@@ -592,28 +592,22 @@ export default function HomePage() {
 
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
               {[
-                { name: 'Sian', concern: 'Active Acne Scarring', plan: '6 treatments · 20 weeks', color: '#F0D9D0' },
-              { name: 'Katie', concern: 'Rosacea Congestion', plan: '8 treatments · 20 weeks', color: '#E8E0D0' },
-              { name: 'Grace', concern: 'Hormonal Acne', plan: '3 treatments · 6 weeks', color: '#EDE6D8' },
-              { name: 'Sophie', concern: 'Uneven Complexion', plan: '3 treatments · 10 weeks', color: '#F0D9D0' },
+                { name: 'Sian', concern: 'Active Acne Scarring', plan: '6 treatments · 20 weeks', img: '/images/results-sian.png' },
+              { name: 'Katie', concern: 'Rosacea Congestion', plan: '8 treatments · 20 weeks', img: '/images/results-katie.jpg' },
+              { name: 'Grace', concern: 'Hormonal Acne', plan: '3 treatments · 6 weeks', img: '/images/results-grace.jpg' },
+              { name: 'Sophie', concern: 'Uneven Complexion', plan: '3 treatments · 10 weeks', img: '/images/results-sophie.jpg' },
             ].map((client, i) => (
               <RevealSection key={client.name} delay={i * 80}>
                 <div className="group cursor-pointer">
                     <div
                       className="relative overflow-hidden mb-4 hover:shadow-xl transition-shadow duration-500 rounded-2xl sm:rounded-3xl"
-                      style={{
-                        height: 'min(300px, 50vw)',
-                        background: client.color,
-                      }}
+                      style={{ height: 'min(300px, 50vw)' }}
                     >
-                    <div className="absolute inset-0 flex items-center justify-center">
-                      <div className="text-center">
-                        <div className="flex gap-2 mb-2 justify-center">
-                          <div className="w-24 h-32 rounded-xl bg-forest/10 flex items-center justify-center text-forest/30 text-xs" style={{ fontFamily: 'DM Sans, sans-serif' }}>Before</div>
-                          <div className="w-24 h-32 rounded-xl bg-forest/20 flex items-center justify-center text-forest/40 text-xs" style={{ fontFamily: 'DM Sans, sans-serif' }}>After</div>
-                        </div>
-                      </div>
-                    </div>
+                    <img
+                      src={client.img}
+                      alt={`${client.name} - ${client.concern} - Before and After`}
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    />
                     <div className="absolute inset-0 bg-forest/0 group-hover:bg-forest/5 transition-colors duration-500" />
                   </div>
                   <div className="text-center">
@@ -658,8 +652,8 @@ export default function HomePage() {
                   }}
                 >
                   <img
-                    src="https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/project-uploads/6f9045ce-602e-4a85-8039-f309467fc0c9/image-resized-1771985090768.webp?width=800&height=800&resize=contain"
-                      alt="Natalie and Grace - Rejuvenate Skin Experts"
+                    src="/images/team-hero.jpg"
+                    alt="Natalie and Grace - Rejuvenate Skin Experts"
                     className="w-full h-full object-cover object-top"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-forest/30 to-transparent" />
@@ -811,7 +805,7 @@ export default function HomePage() {
                 range: 'Gentle Range',
                 desc: 'Hydration and barrier repair for sensitive and dry skin types.',
                 price: '£189.00',
-                color: '#EDE6D8',
+                img: '/images/peelieve.jpg',
                 badge: 'Bestseller',
               },
               {
@@ -819,7 +813,7 @@ export default function HomePage() {
                 range: 'Complex Range',
                 desc: 'Targets acne, pigmentation, and aging with active acids and peptides.',
                 price: '£188.95',
-                color: '#E8E0D0',
+                img: '/images/peelieve-moisturiser.jpg',
                 badge: 'Advanced',
               },
               {
@@ -827,7 +821,7 @@ export default function HomePage() {
                 range: 'Amatus Signature',
                 desc: 'Peptides, niacinamide & hyaluronic acid for fine lines and radiance.',
                 price: '£70.00',
-                color: '#F0D9D0',
+                img: '/images/peelieve.jpg',
                 badge: 'New',
               },
               {
@@ -835,19 +829,21 @@ export default function HomePage() {
                 range: 'Dermalogica',
                 desc: 'Professional-grade skincare. As used in our clinic treatments.',
                 price: 'From £28',
-                color: '#F5F0E8',
+                img: '/images/dermalogica-banner.jpg',
                 badge: 'Partner Brand',
               },
             ].map((product, i) => (
               <RevealSection key={product.name} delay={i * 70}>
                 <div className="group cursor-pointer">
                   <div
-                    className="rounded-3xl mb-4 flex items-center justify-center overflow-hidden relative"
-                    style={{ background: product.color, height: '260px' }}
+                    className="rounded-3xl mb-4 overflow-hidden relative"
+                    style={{ height: '260px' }}
                   >
-                    <span className="text-forest/20 text-center text-sm px-6" style={{ fontFamily: 'DM Sans, sans-serif' }}>
-                      Product Image
-                    </span>
+                    <img
+                      src={product.img}
+                      alt={product.name}
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                    />
                     <span
                       className="absolute top-3 right-3 bg-forest text-cream text-xs px-2.5 py-1 rounded-full"
                       style={{ fontFamily: 'DM Sans, sans-serif' }}
@@ -1018,8 +1014,16 @@ export default function HomePage() {
         <div className="max-w-7xl mx-auto px-6 lg:px-10">
           <RevealSection>
             <div className="grid lg:grid-cols-2 gap-16 items-center">
-              {/* Map placeholder */}
-              <div className="rounded-3xl overflow-hidden" style={{ height: '420px', background: '#E8E0D0' }}>
+              {/* Clinic image + map stacked */}
+              <div className="space-y-4">
+                <div className="rounded-3xl overflow-hidden" style={{ height: '220px' }}>
+                  <img
+                    src="/images/clinic-foyer.jpg"
+                    alt="Rejuvenate Skin Experts clinic interior, Cardiff"
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+              <div className="rounded-3xl overflow-hidden" style={{ height: '200px', background: '#E8E0D0' }}>
                 <iframe
                   src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2484.7308449867!2d-3.1946!3d51.4573!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNTHCsDI3JzI2LjMiTiAzwrAxMScxNS41Ilc!5e0!3m2!1sen!2suk!4v1234567890"
                   width="100%"
@@ -1029,6 +1033,7 @@ export default function HomePage() {
                   loading="lazy"
                   title="Rejuvenate Skin Experts location"
                 />
+              </div>
               </div>
 
               {/* Details */}

@@ -33,7 +33,7 @@ const treatments = [
     description: 'A transformative holistic treatment that combines breathwork, ozone steaming, and therapeutic lymphatic drainage massage. Promotes deep detoxification, reduces puffiness, and delivers an instant lifted, glowing complexion. Perfect for regular maintenance or special occasions.',
     suitable: 'All skin types',
     color: '#F0D9D0',
-    img: '/images/treatment-lymphatic.jpg',
+    img: '/ecomwebdemos/rejuvenate-website/images/treatment-lymphatic.jpg',
     badge: 'Most Relaxing',
   },
   {
@@ -47,7 +47,7 @@ const treatments = [
     description: 'Precision microneedling creates controlled micro-channels in the skin, triggering the natural repair response. Collagen production is stimulated, acne scarring diminishes, and skin texture transforms over a course of treatments. The evidence-based gold standard for skin correction.',
     suitable: 'Acne scarring, pigmentation, anti-ageing',
     color: '#EDE6D8',
-    img: '/images/treatment-microneedling.png',
+    img: '/ecomwebdemos/rejuvenate-website/images/treatment-microneedling.png',
     badge: null,
   },
   {
@@ -61,7 +61,7 @@ const treatments = [
     description: 'The standard microneedling protocol enhanced with a targeted hydration serum infusion. Perfect for dehydrated, dull skin or clients wanting amplified results from each session.',
     suitable: 'Dehydrated, dull, or ageing skin',
     color: '#EDE6D8',
-    img: '/images/treatment-microneedling.png',
+    img: '/ecomwebdemos/rejuvenate-website/images/treatment-microneedling.png',
     badge: null,
   },
   {
@@ -75,7 +75,7 @@ const treatments = [
     description: 'Exosome boosters — tiny cell-signalling molecules — are delivered directly into the dermis via microneedling channels. This amplifies the skin\'s natural regenerative response for exceptional results with anti-ageing, redness reduction, and healing.',
     suitable: 'Redness, scarring, anti-ageing, sensitive post-procedure skin',
     color: '#EDE6D8',
-    img: '/images/treatment-microneedling.png',
+    img: '/ecomwebdemos/rejuvenate-website/images/treatment-microneedling.png',
     badge: 'New Technology',
   },
   {
@@ -89,7 +89,7 @@ const treatments = [
     description: 'Radiofrequency energy delivered precisely into the dermis via gold-tipped microneedles. Triggers deep collagen remodelling and dramatic skin tightening that continues improving over months. Results visible from a single session, exceptional over a course.',
     suitable: 'Skin laxity, deep lines, pore refinement, scars',
     color: '#E8E0D0',
-    img: '/images/treatment-rf-face.jpg',
+    img: '/ecomwebdemos/rejuvenate-website/images/treatment-rf-face.jpg',
     badge: 'Premium',
   },
   {
@@ -103,7 +103,7 @@ const treatments = [
     description: 'The same advanced RF microneedling technology applied to body areas. Ideal for targeting stretch marks, loose skin post-weight loss, and areas requiring deeper collagen remodelling.',
     suitable: 'Loose skin, stretch marks, body laxity',
     color: '#E8E0D0',
-    img: '/images/treatment-rf-body.jpg',
+    img: '/ecomwebdemos/rejuvenate-website/images/treatment-rf-body.jpg',
     badge: null,
   },
   {
@@ -117,7 +117,7 @@ const treatments = [
     description: 'The complete Rejuvenate experience. Microneedling with exosome boosters, LED light therapy, lymphatic drainage, and advanced Stayve AC Stem serums — all in one extended session. The ultimate skin investment.',
     suitable: 'All skin types — ideal for a complete reset',
     color: '#F0D9D0',
-    img: '/images/treatment-ultimate.png',
+    img: '/ecomwebdemos/rejuvenate-website/images/treatment-ultimate.png',
     badge: 'Signature',
   },
   {

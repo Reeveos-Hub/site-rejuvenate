@@ -379,6 +379,7 @@ export default function ShopPage() {
   const [adding, setAdding]         = useState<string | null>(null)
   const [added, setAdded]           = useState<string | null>(null)
   const [checking, setChecking]     = useState(false)
+  const [showCheckout, setShowCheckout] = useState(false)
 
   useEffect(() => {
     fetch(`${API_BASE}/shop/public/${SLUG}/products`)
@@ -434,10 +435,9 @@ export default function ShopPage() {
   }, [])
 
   const handleCheckout = useCallback(() => {
-    sessionStorage.setItem('rejuvenate_checkout_cart', JSON.stringify(cart))
     setCartOpen(false)
-    window.location.href = '/shop/checkout'
-  }, [cart])
+    setShowCheckout(true)
+  }, [])
 
   const handleOrderSuccess = useCallback((orderNum: string) => {
     setCart([])
@@ -471,7 +471,13 @@ export default function ShopPage() {
         />
       )}
 
-      {/* Checkout handled at /shop/checkout */}
+      {showCheckout && (
+        <CheckoutModal
+          cart={cart}
+          onClose={() => setShowCheckout(false)}
+          onSuccess={(num) => { handleOrderSuccess(num); setShowCheckout(false) }}
+        />
+      )}
 
       <section className="pt-40 pb-20 bg-cream relative overflow-hidden">
         <div className="absolute top-0 right-0 w-96 h-96 rounded-full bg-blush/40 blur-3xl -translate-y-1/2 translate-x-1/4 pointer-events-none" />

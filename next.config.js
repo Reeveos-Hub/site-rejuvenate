@@ -1,7 +1,10 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  // No basePath or output:export — Vercel handles deployment natively
+  output: 'export',
+  basePath: '/ecomwebdemos/rejuvenate-website',
+  trailingSlash: true,
   images: {
+    unoptimized: true,
     remotePatterns: [
       { protocol: 'https', hostname: 'cdn.shopify.com' },
       { protocol: 'https', hostname: 'rejuvenateskinexperts.co.uk' },

@@ -100,7 +100,7 @@ function LocalBusinessJsonLd() {
     sameAs: [
       'https://www.instagram.com/rejuvenateskinexperts',
       'https://www.facebook.com/rejuvenateskinexperts',
-      'https://www.fresha.com/book-now/rejuvenate-skin-experts-8rz0nvmk/services',
+      'https://portal.rezvo.app/book/rejuvenate-skin-experts',
     ],
     hasOfferCatalog: {
       '@type': 'OfferCatalog',

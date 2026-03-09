@@ -21,14 +21,14 @@ function RevealSection({ children, className, delay = 0 }: { children: React.Rea
 }
 
 const results = [
-  { name: 'Sian', concern: 'Active Acne Scarring', plan: '6 treatments · 20 weeks', treatment: 'Microneedling', img: '/images/results-sian.png' },
-  { name: 'Katie', concern: 'Rosacea Congestion', plan: '8 treatments · 20 weeks', treatment: 'Microneedling + Lymphatic', img: '/images/results-katie.jpg' },
-  { name: 'Grace', concern: 'Hormonal Acne', plan: '3 treatments · 6 weeks', treatment: 'Microneedling', img: '/images/results-grace.jpg' },
-  { name: 'Sophie', concern: 'Uneven Complexion', plan: '3 treatments · 10 weeks', treatment: 'Lymphatic Lift', img: '/images/results-sophie.jpg' },
-  { name: 'Katie', concern: 'Rosacea · 12-month progression', plan: '8 treatments · 12 months', treatment: 'Microneedling + Lymphatic', img: '/images/results-katie2.jpg' },
-  { name: 'Client', concern: 'Skin Laxity', plan: '3 treatments · 10 weeks', treatment: 'RF Microneedling', img: '/images/treatment-rf-face.jpg' },
-  { name: 'Client', concern: 'Post-Acne Marks', plan: '5 treatments · 15 weeks', treatment: 'Microneedling + Exosomes', img: '/images/treatment-microneedling.png' },
-  { name: 'Client', concern: 'Fine Lines', plan: '4 treatments · 16 weeks', treatment: 'RF Microneedling', img: '/images/treatment-rf-body.jpg' },
+  { name: 'Sian', concern: 'Active Acne Scarring', plan: '6 treatments · 20 weeks', treatment: 'Microneedling', img: '/ecomwebdemos/rejuvenate-website/images/results-sian.png' },
+  { name: 'Katie', concern: 'Rosacea Congestion', plan: '8 treatments · 20 weeks', treatment: 'Microneedling + Lymphatic', img: '/ecomwebdemos/rejuvenate-website/images/results-katie.jpg' },
+  { name: 'Grace', concern: 'Hormonal Acne', plan: '3 treatments · 6 weeks', treatment: 'Microneedling', img: '/ecomwebdemos/rejuvenate-website/images/results-grace.jpg' },
+  { name: 'Sophie', concern: 'Uneven Complexion', plan: '3 treatments · 10 weeks', treatment: 'Lymphatic Lift', img: '/ecomwebdemos/rejuvenate-website/images/results-sophie.jpg' },
+  { name: 'Katie', concern: 'Rosacea · 12-month progression', plan: '8 treatments · 12 months', treatment: 'Microneedling + Lymphatic', img: '/ecomwebdemos/rejuvenate-website/images/results-katie2.jpg' },
+  { name: 'Client', concern: 'Skin Laxity', plan: '3 treatments · 10 weeks', treatment: 'RF Microneedling', img: '/ecomwebdemos/rejuvenate-website/images/treatment-rf-face.jpg' },
+  { name: 'Client', concern: 'Post-Acne Marks', plan: '5 treatments · 15 weeks', treatment: 'Microneedling + Exosomes', img: '/ecomwebdemos/rejuvenate-website/images/treatment-microneedling.png' },
+  { name: 'Client', concern: 'Fine Lines', plan: '4 treatments · 16 weeks', treatment: 'RF Microneedling', img: '/ecomwebdemos/rejuvenate-website/images/treatment-rf-body.jpg' },
 ]
 
 export default function ResultsPage() {

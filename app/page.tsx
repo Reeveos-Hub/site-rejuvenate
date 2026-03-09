@@ -121,7 +121,7 @@ export default function HomePage() {
 
               <div className="flex flex-col sm:flex-row gap-4 items-start sm:items-center">
                 <a
-                  href="https://www.fresha.com/book-now/rejuvenate-skin-experts-8rz0nvmk/services"
+                  href="https://portal.rezvo.app/book/rejuvenate-skin-experts"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="bg-forest text-cream px-8 py-4 rounded-full text-sm tracking-wide hover:bg-forest-light transition-all duration-300 hover:scale-105 active:scale-95 inline-flex items-center gap-2"
@@ -147,7 +147,7 @@ export default function HomePage() {
                   ))}
                 </div>
                 <span className="text-forest/50 text-sm" style={{ fontFamily: 'DM Sans, sans-serif', fontWeight: 300 }}>
-                  5.0 from 418+ reviews on Fresha
+                  5.0 from 418+ reviews
                 </span>
               </div>
             </div>
@@ -1107,7 +1107,7 @@ export default function HomePage() {
               Book your consultation today. Cardiff's most-reviewed skin clinic, with over 418 five-star reviews.
             </p>
             <a
-              href="https://www.fresha.com/book-now/rejuvenate-skin-experts-8rz0nvmk/services"
+              href="https://portal.rezvo.app/book/rejuvenate-skin-experts"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 bg-rose-gold text-forest px-10 py-4 rounded-full text-base font-medium hover:bg-rose-gold-light transition-all duration-300 hover:scale-105"

@@ -77,7 +77,7 @@ export default function Navigation({ darkHero = false }: { darkHero?: boolean })
           {/* CTA */}
           <div className="hidden lg:flex items-center gap-4">
             <a
-              href="https://www.fresha.com/book-now/rejuvenate-skin-experts-8rz0nvmk/services"
+              href="https://portal.rezvo.app/book/rejuvenate-skin-experts"
               target="_blank"
               rel="noopener noreferrer"
               className="bg-forest text-cream px-6 py-2.5 rounded-full text-sm tracking-wide hover:bg-forest-light transition-all duration-300 hover:scale-105 active:scale-95"
@@ -117,7 +117,7 @@ export default function Navigation({ darkHero = false }: { darkHero?: boolean })
             </Link>
           ))}
           <a
-            href="https://www.fresha.com/book-now/rejuvenate-skin-experts-8rz0nvmk/services"
+            href="https://portal.rezvo.app/book/rejuvenate-skin-experts"
             target="_blank"
             rel="noopener noreferrer"
             className="mt-4 bg-forest text-cream px-8 py-4 rounded-full text-center text-sm tracking-wide"

@@ -196,7 +196,7 @@ export default function PackagesPage() {
                     </div>
                     <div className="flex flex-col gap-3 mt-8">
                       <a
-                        href="https://www.fresha.com/book-now/rejuvenate-skin-experts-8rz0nvmk/services"
+                        href="https://portal.rezvo.app/book/rejuvenate-skin-experts"
                         target="_blank"
                         rel="noopener noreferrer"
                         className="text-center py-3.5 rounded-full text-sm font-medium transition-all duration-300 hover:scale-[1.02] inline-flex items-center justify-center gap-2"

@@ -49,7 +49,7 @@ export default function Navigation({ darkHero = false }: { darkHero?: boolean })
             <img
               src="/ecomwebdemos/rejuvenate-website/images/logo.png"
               alt="Rejuvenate Skin Experts"
-              className={`h-10 w-auto transition-opacity duration-500 ${showLight ? 'brightness-0 invert' : ''}`}
+              className={`h-10 w-auto transition-all duration-500 ${showLight ? 'brightness-0 invert' : 'brightness-0'}`}
             />
           </Link>
 

@@ -1,171 +1,294 @@
 'use client'
-
-import { useEffect, useRef, useState, useCallback } from 'react'
+import { useState, useEffect, useCallback } from 'react'
+import { ShoppingCart, ShoppingBag, ArrowRight, Loader2, Check, X, CreditCard, Lock, ChevronLeft } from 'lucide-react'
 import Navigation from '@/components/Navigation'
 import Footer from '@/components/Footer'
-import { ArrowRight, ShoppingBag, ShoppingCart, X, Plus, Minus, Check, Loader2 } from 'lucide-react'
+import RevealSection from '@/components/RevealSection'
 
-const API_BASE = 'https://portal.rezvo.app/api'
-const SLUG     = 'rejuvenate-skin-experts'
-const BOOKING_URL = 'https://portal.rezvo.app/book/rejuvenate-skin-experts'
+const API_BASE  = 'https://portal.rezvo.app/api'
+const SLUG      = 'rejuvenate-skin-experts'
+const DEMO_CARD = '4242424242424242'
 
-// ── Types ──────────────────────────────────────────────────────────────────
-interface Product {
-  id: string
-  name: string
-  description: string
-  price: number
-  category: string
-  image_url?: string
-  badge?: string | null
-  color?: string
-  range?: string
-  stock?: number
-  active?: boolean
-}
+const CARD_COLORS = ['#F0D9D0','#DDE8DD','#D9D0E8','#E8E0D0','#D0E0E8','#E8D9D0','#E0D9E8']
 
-interface CartItem extends Product {
-  qty: number
-}
+interface Product { id:string; name:string; description:string; price:number; category:string; range:string; image_url:string|null; badge:string|null; color:string; stock:number }
+interface CartItem extends Product { qty:number }
 
-// ── Hardcoded fallback (shown if API has no products yet) ──────────────────
 const FALLBACK_PRODUCTS: Product[] = [
-  { id: 'f1', name: 'Gentle Cleanser', range: 'Amatus Gentle', price: 42, description: 'Hydrating, barrier-protective cleanse. Gentle enough for daily double-cleansing without stripping.', color: '#F0D9D0', badge: null, category: 'Amatus Gentle' },
-  { id: 'f2', name: 'Gentle Moisturiser', range: 'Amatus Gentle', price: 58, description: 'Hyaluronic Acid, Vitamin E, and Citric Acid. Deep hydration and barrier repair.', color: '#F0D9D0', badge: null, category: 'Amatus Gentle' },
-  { id: 'f3', name: 'Gentle 3-Step Routine', range: 'Amatus Gentle', price: 189, description: 'The complete gentle routine for sensitive and dry skin types. Cleanser, treatment, moisturiser.', color: '#F0D9D0', badge: 'Best Value', category: 'Amatus Gentle' },
-  { id: 'f4', name: 'Complex Cleanser', range: 'Amatus Complex', price: 45, description: 'Salicylic, Azelaic, Mandelic and Glycolic acids with Diatomaceous Earth. Active acne and congestion.', color: '#EDE6D8', badge: null, category: 'Amatus Complex' },
-  { id: 'f5', name: 'Complex Moisturiser', range: 'Amatus Complex', price: 60, description: 'Niacinamide, Vitamin C, Ceramide NP, and Soluble Collagen. Brightening and barrier support.', color: '#EDE6D8', badge: null, category: 'Amatus Complex' },
-  { id: 'f6', name: 'Complex 3-Step Routine', range: 'Amatus Complex', price: 188.95, description: 'The complete complex routine for acne, pigmentation, and ageing skin.', color: '#EDE6D8', badge: 'Best Value', category: 'Amatus Complex' },
-  { id: 'f7', name: 'Brightening & Anti-Ageing Super Serum', range: 'Amatus Signature', price: 70, description: 'Acetyl Octapeptide-3, Niacinamide, Hyaluronic Acid, Alpha-Arbutin. Targets fine lines, redness, and pigmentation.', color: '#E8E0D0', badge: 'New', category: 'Amatus Signature' },
-  { id: 'f8', name: 'Dermalogica Daily Microfoliant', range: 'Dermalogica', price: 60, description: 'The iconic rice-bran enzyme powder exfoliant. As used by skin professionals worldwide.', color: '#F5F0E8', badge: 'Professional', category: 'Dermalogica' },
-  { id: 'f9', name: 'Dermalogica Skin Smoothing Cream', range: 'Dermalogica', price: 62, description: 'Multi-active moisturiser providing 48-hour hydration. Strengthens skin barrier.', color: '#F5F0E8', badge: null, category: 'Dermalogica' },
-  { id: 'f10', name: 'Dermalogica Phyto Nature Firming Serum', range: 'Dermalogica', price: 110, description: 'Visibly firms, revitalises and brightens stressed, tired skin.', color: '#F5F0E8', badge: 'Premium', category: 'Dermalogica' },
-  { id: 'f11', name: 'Peelieve After Treatment Moisturiser', range: 'Post-Treatment', price: 38, description: 'Formulated for post-treatment skin — soothing, healing, restorative.', color: '#EDE6D8', badge: 'Clinic Favourite', category: 'Post-Treatment' },
+  { id:'fp1', name:'Amatus Gentle 3-Step Routine', description:'Cleanser, hydrating serum and moisturiser formulated for sensitive, reactive skin types.', price:189, category:'Amatus Skincare', range:'Amatus Skincare', image_url:null, badge:'Bestseller', color:'#F0D9D0', stock:99 },
+  { id:'fp2', name:'Amatus Complex 3-Step Routine', description:'Triple-action formula combining RF energy with nano-needling for deeper collagen remodelling.', price:188.95, category:'Amatus Skincare', range:'Amatus Skincare', image_url:null, badge:null, color:'#E8E0D0', stock:99 },
+  { id:'fp3', name:'Amatus Complex Daily Set', description:'The daily set for maximum results — combines our AM brightening serum with PM repair complex.', price:210, category:'Amatus Skincare', range:'Amatus Skincare', image_url:null, badge:'New', color:'#DDE8DD', stock:99 },
+  { id:'fp4', name:'Amatus Complex 1 Serum', description:'Single serum precision — high-potency Vitamin C derivative for targeted pigmentation correction.', price:95, category:'Amatus Skincare', range:'Amatus Skincare', image_url:null, badge:null, color:'#D9D0E8', stock:99 },
+  { id:'fp5', name:'Amatus Complex Moisturiser', description:'Barrier-repairing moisturiser with ceramides, niacinamide and squalane. Fragrance-free.', price:85, category:'Amatus Skincare', range:'Amatus Skincare', image_url:null, badge:null, color:'#E8D9D0', stock:99 },
+  { id:'fp6', name:'Amatus Gentle 1 Cleanser', description:'Hydrating gel cleanser. Removes makeup and impurities without disrupting the skin barrier.', price:62, category:'Amatus Skincare', range:'Amatus Skincare', image_url:null, badge:null, color:'#D0E0E8', stock:99 },
+  { id:'fp7', name:'Dermalogica Daily Microfoliant', description:'Iconic enzyme powder exfoliant. Brightens, smooths and refines skin texture with daily use.', price:72, category:'Dermalogica', range:'Dermalogica', image_url:null, badge:'Clinic Fave', color:'#E0D9E8', stock:99 },
+  { id:'fp8', name:'Dermalogica AGE Smart Serum', description:'Peptide-rich anti-ageing serum that targets fine lines, loss of firmness and uneven tone.', price:98, category:'Dermalogica', range:'Dermalogica', image_url:null, badge:null, color:'#F0D9D0', stock:99 },
+  { id:'fp9', name:'Dermalogica Skin Smoothing Cream', description:'Rich moisturiser for dry, dehydrated skin. Strengthens the moisture barrier over time.', price:65, category:'Dermalogica', range:'Dermalogica', image_url:null, badge:null, color:'#DDE8DD', stock:99 },
 ]
 
-const CARD_COLORS = ['#F0D9D0','#EDE6D8','#E8E0D0','#F5F0E8','#F0E8E0']
+function formatPrice(p:number){ return '£'+p.toFixed(2) }
 
-// ── Helpers ────────────────────────────────────────────────────────────────
-function getCartId(): string {
-  if (typeof window === 'undefined') return crypto.randomUUID()
-  let id = sessionStorage.getItem('rse_cart_id')
-  if (!id) { id = crypto.randomUUID(); sessionStorage.setItem('rse_cart_id', id) }
+function getCartId(){
+  let id = sessionStorage.getItem('rejuvenate_cart_id')
+  if(!id){ id='cart_'+Math.random().toString(36).slice(2); sessionStorage.setItem('rejuvenate_cart_id',id) }
   return id
 }
 
-function formatPrice(p: number) {
-  return `£${p % 1 === 0 ? p.toFixed(0) : p.toFixed(2)}`
+function formatCard(val:string){
+  return val.replace(/\D/g,'').slice(0,16).replace(/(.{4})/g,'$1 ').trim()
+}
+function formatExpiry(val:string){
+  const d = val.replace(/\D/g,'').slice(0,4)
+  return d.length>2 ? d.slice(0,2)+'/'+d.slice(2) : d
 }
 
-// ── RevealSection ──────────────────────────────────────────────────────────
-function RevealSection({ children, className, delay = 0 }: { children: React.ReactNode; className?: string; delay?: number }) {
-  const ref = useRef<HTMLDivElement>(null)
-  useEffect(() => {
-    const el = ref.current
-    if (!el) return
-    const obs = new IntersectionObserver(
-      ([entry]) => { if (entry.isIntersecting) { el.classList.add('visible'); obs.unobserve(el) } },
-      { threshold: 0.1 }
-    )
-    obs.observe(el)
-    return () => obs.disconnect()
-  }, [])
-  return <div ref={ref} className={`reveal ${className ?? ''}`} style={{ transitionDelay: `${delay}ms` }}>{children}</div>
-}
-
-// ── Mini Cart Drawer ───────────────────────────────────────────────────────
+// ── Cart Drawer ──────────────────────────────────────────────────────────────
 function CartDrawer({ cart, onClose, onUpdate, onCheckout, checking }: {
   cart: CartItem[]
-  onClose: () => void
-  onUpdate: (id: string, qty: number) => void
-  onCheckout: () => void
+  onClose: ()=>void
+  onUpdate: (id:string,qty:number)=>void
+  onCheckout: ()=>void
   checking: boolean
-}) {
-  const total = cart.reduce((s, i) => s + i.price * i.qty, 0)
+}){
+  const total = cart.reduce((s,i)=>s+i.price*i.qty,0)
   return (
-    <div className="fixed inset-0 z-[60] flex">
-      <div className="flex-1 bg-black/40 backdrop-blur-sm" onClick={onClose} />
-      <div className="w-full max-w-md bg-white h-full flex flex-col shadow-2xl">
-        <div className="px-6 py-5 border-b border-gray-100 flex items-center justify-between">
-          <h2 className="font-serif text-forest text-xl" style={{ fontFamily: 'Cormorant Garamond, serif', fontWeight: 500 }}>
-            Your Basket
-          </h2>
-          <button onClick={onClose} className="p-2 rounded-full hover:bg-gray-100 transition-colors">
-            <X size={18} className="text-forest" />
-          </button>
+    <div className="fixed inset-0 z-50 flex" onClick={onClose}>
+      <div className="flex-1 bg-black/40 backdrop-blur-sm" />
+      <div
+        className="w-full max-w-sm bg-white h-full flex flex-col shadow-2xl"
+        onClick={e=>e.stopPropagation()}
+      >
+        <div className="flex items-center justify-between px-6 py-5 border-b border-gray-100">
+          <h2 className="font-serif text-forest text-xl" style={{fontFamily:'Cormorant Garamond, serif',fontWeight:500}}>Your Basket</h2>
+          <button onClick={onClose} className="text-forest/40 hover:text-forest transition-colors"><X size={20}/></button>
         </div>
-
         <div className="flex-1 overflow-y-auto px-6 py-4 space-y-4">
-          {cart.length === 0 ? (
-            <div className="text-center py-16">
-              <ShoppingBag size={36} className="mx-auto mb-4 text-forest/20" />
-              <p className="text-forest/50 text-sm" style={{ fontFamily: 'DM Sans, sans-serif', fontWeight: 300 }}>Your basket is empty</p>
-            </div>
-          ) : (
-            cart.map(item => (
-              <div key={item.id} className="flex gap-4 items-start">
-                <div className="w-14 h-14 rounded-xl flex-shrink-0" style={{ background: item.color || '#F0D9D0' }} />
-                <div className="flex-1 min-w-0">
-                  <p className="font-medium text-forest text-sm leading-tight" style={{ fontFamily: 'DM Sans, sans-serif' }}>{item.name}</p>
-                  <p className="text-forest/50 text-xs mt-0.5" style={{ fontFamily: 'DM Sans, sans-serif', fontWeight: 300 }}>{item.range || item.category}</p>
-                  <p className="font-serif text-forest mt-1" style={{ fontFamily: 'Cormorant Garamond, serif', fontWeight: 500 }}>{formatPrice(item.price)}</p>
-                </div>
-                <div className="flex items-center gap-2 flex-shrink-0">
-                  <button onClick={() => onUpdate(item.id, item.qty - 1)}
-                    className="w-7 h-7 rounded-full border border-forest/20 flex items-center justify-center hover:border-forest transition-colors">
-                    <Minus size={11} className="text-forest" />
-                  </button>
-                  <span className="w-5 text-center text-sm text-forest font-medium">{item.qty}</span>
-                  <button onClick={() => onUpdate(item.id, item.qty + 1)}
-                    className="w-7 h-7 rounded-full border border-forest/20 flex items-center justify-center hover:border-forest transition-colors">
-                    <Plus size={11} className="text-forest" />
-                  </button>
-                </div>
+          {cart.map(item=>(
+            <div key={item.id} className="flex gap-4 items-start">
+              <div className="w-14 h-14 rounded-xl flex-shrink-0" style={{background:item.color}}/>
+              <div className="flex-1 min-w-0">
+                <p className="text-forest text-sm font-medium leading-tight" style={{fontFamily:'DM Sans, sans-serif'}}>{item.name}</p>
+                <p className="text-forest/50 text-xs mt-0.5" style={{fontFamily:'DM Sans, sans-serif'}}>{item.range}</p>
+                <p className="text-forest font-serif mt-1" style={{fontFamily:'Cormorant Garamond, serif'}}>{formatPrice(item.price)}</p>
               </div>
-            ))
-          )}
+              <div className="flex items-center gap-2 flex-shrink-0">
+                <button onClick={()=>onUpdate(item.id,item.qty-1)} className="w-7 h-7 rounded-full border border-forest/20 flex items-center justify-center text-forest/60 hover:border-forest hover:text-forest transition-colors text-sm">−</button>
+                <span className="w-4 text-center text-forest text-sm" style={{fontFamily:'DM Sans, sans-serif'}}>{item.qty}</span>
+                <button onClick={()=>onUpdate(item.id,item.qty+1)} className="w-7 h-7 rounded-full border border-forest/20 flex items-center justify-center text-forest/60 hover:border-forest hover:text-forest transition-colors text-sm">+</button>
+              </div>
+            </div>
+          ))}
         </div>
-
-        {cart.length > 0 && (
+        {cart.length>0 && (
           <div className="px-6 py-5 border-t border-gray-100 space-y-4">
             <div className="flex justify-between items-center">
-              <span className="text-forest/60 text-sm" style={{ fontFamily: 'DM Sans, sans-serif', fontWeight: 300 }}>Subtotal</span>
-              <span className="font-serif text-forest text-xl" style={{ fontFamily: 'Cormorant Garamond, serif', fontWeight: 500 }}>{formatPrice(total)}</span>
+              <span className="text-forest/60 text-sm" style={{fontFamily:'DM Sans, sans-serif',fontWeight:300}}>Subtotal</span>
+              <span className="font-serif text-forest text-xl" style={{fontFamily:'Cormorant Garamond, serif',fontWeight:500}}>{formatPrice(total)}</span>
             </div>
             <button onClick={onCheckout} disabled={checking}
               className="w-full bg-forest text-cream py-4 rounded-full text-sm tracking-wide hover:bg-forest/90 transition-all duration-300 flex items-center justify-center gap-2 disabled:opacity-60"
-              style={{ fontFamily: 'DM Sans, sans-serif' }}>
-              {checking ? <><Loader2 size={15} className="animate-spin" /> Processing...</> : <>Checkout — {formatPrice(total)} <ArrowRight size={14} /></>}
+              style={{fontFamily:'DM Sans, sans-serif'}}>
+              {checking ? <><Loader2 size={15} className="animate-spin"/> Processing...</> : <>Checkout — {formatPrice(total)} <ArrowRight size={14}/></>}
             </button>
-            <p className="text-center text-forest/40 text-xs" style={{ fontFamily: 'DM Sans, sans-serif', fontWeight: 300 }}>
-              Secure checkout · Klarna &amp; Clearpay available
+            <p className="text-center text-forest/40 text-xs" style={{fontFamily:'DM Sans, sans-serif',fontWeight:300}}>
+              Secure checkout · SSL encrypted
             </p>
           </div>
         )}
       </div>
     </div>
+  )
+}
 
-      {/* Order Confirmation Modal */}
-      {orderPlaced && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-sm px-4">
-          <div className="bg-white rounded-2xl p-8 max-w-sm w-full text-center shadow-2xl">
-            <div className="w-14 h-14 rounded-full bg-[#2d5a3d]/10 flex items-center justify-center mx-auto mb-4">
-              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#2d5a3d" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+// ── Checkout Modal ───────────────────────────────────────────────────────────
+function CheckoutModal({ cart, onClose, onSuccess }: {
+  cart: CartItem[]
+  onClose: ()=>void
+  onSuccess: (orderNum:string)=>void
+}){
+  const total = cart.reduce((s,i)=>s+i.price*i.qty,0)
+  const [step, setStep] = useState<'details'|'processing'|'done'>('details')
+  const [name,setName]       = useState('')
+  const [email,setEmail]     = useState('')
+  const [address,setAddress] = useState('')
+  const [cardNum,setCardNum] = useState('')
+  const [expiry,setExpiry]   = useState('')
+  const [cvv,setCvv]         = useState('')
+  const [error,setError]     = useState('')
+  const [orderNum,setOrderNum] = useState('')
+
+  const handlePay = async () => {
+    setError('')
+    if(!name||!email||!address){ setError('Please fill in all personal details.'); return }
+    if(!cardNum||!expiry||!cvv){ setError('Please fill in your card details.'); return }
+    const rawCard = cardNum.replace(/\s/g,'')
+    if(rawCard !== DEMO_CARD){ setError('Card declined. Use demo card: 4242 4242 4242 4242'); return }
+    if(expiry.length < 5){ setError('Invalid expiry date.'); return }
+    if(cvv.length < 3){ setError('Invalid CVV.'); return }
+
+    setStep('processing')
+
+    // Post order to backend
+    try {
+      const cartId = getCartId()
+      await fetch(`${API_BASE}/shop/public/${SLUG}/checkout`, {
+        method:'POST',
+        headers:{'Content-Type':'application/json'},
+        body: JSON.stringify({
+          cart_id: cartId,
+          customer: { name, email },
+          shipping: { address },
+          payment_method: 'demo',
+          fulfilment_method: 'shipping',
+        })
+      })
+    } catch { /* backend optional for demo */ }
+
+    // Simulate processing delay
+    await new Promise(r=>setTimeout(r,2800))
+    const num = 'RJ-'+Math.floor(100000+Math.random()*900000)
+    setOrderNum(num)
+    setStep('done')
+    onSuccess(num)
+  }
+
+  return (
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm px-4" onClick={onClose}>
+      <div className="bg-white rounded-3xl w-full max-w-lg shadow-2xl overflow-hidden" onClick={e=>e.stopPropagation()}>
+
+        {/* Processing overlay */}
+        {step==='processing' && (
+          <div className="p-12 flex flex-col items-center justify-center min-h-[400px]">
+            <div className="w-16 h-16 rounded-full border-4 border-forest/20 border-t-forest animate-spin mb-6"/>
+            <p className="text-forest font-serif text-2xl mb-2" style={{fontFamily:'Cormorant Garamond, serif'}}>Processing payment...</p>
+            <p className="text-forest/50 text-sm" style={{fontFamily:'DM Sans, sans-serif'}}>Please wait, do not refresh.</p>
+          </div>
+        )}
+
+        {/* Success */}
+        {step==='done' && (
+          <div className="p-10 flex flex-col items-center justify-center min-h-[400px] text-center">
+            <div className="w-16 h-16 rounded-full bg-[#2d5a3d]/10 flex items-center justify-center mb-5">
+              <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#2d5a3d" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
             </div>
-            <h2 className="text-xl font-semibold text-gray-900 mb-2" style={{fontFamily:'Cormorant Garamond, serif'}}>Order Received</h2>
-            <p className="text-gray-500 text-sm mb-1">Thank you for your order!</p>
-            <p className="text-gray-500 text-sm mb-6">Our team will be in touch shortly to confirm your order and arrange payment.</p>
-            <p className="text-xs text-gray-400 mb-6">📍 Wilcox House, Dunleavy Drive, Cardiff CF11 0BA<br/>📞 Available via booking portal</p>
-            <button
-              onClick={() => { setOrderPlaced(false); setCart([]); sessionStorage.removeItem('rejuvenate_cart_id') }}
-              className="w-full py-3 rounded-xl text-white text-sm font-medium"
-              style={{background:'#2d5a3d'}}
-            >
+            <h2 className="font-serif text-forest text-2xl mb-2" style={{fontFamily:'Cormorant Garamond, serif',fontWeight:500}}>Order Confirmed</h2>
+            <p className="text-forest/50 text-sm mb-1" style={{fontFamily:'DM Sans, sans-serif'}}>Thank you, {name.split(' ')[0]}!</p>
+            <p className="text-forest/40 text-xs mb-4" style={{fontFamily:'DM Sans, sans-serif'}}>Order reference: <span className="font-medium text-forest/70">{orderNum}</span></p>
+            <p className="text-forest/50 text-sm mb-6" style={{fontFamily:'DM Sans, sans-serif'}}>A confirmation has been sent to <strong>{email}</strong>.</p>
+            <div className="bg-[#f9f6f1] rounded-2xl p-4 w-full mb-6 text-left space-y-1">
+              {cart.map(i=>(
+                <div key={i.id} className="flex justify-between text-sm">
+                  <span className="text-forest/70" style={{fontFamily:'DM Sans, sans-serif'}}>{i.name} ×{i.qty}</span>
+                  <span className="text-forest font-medium" style={{fontFamily:'DM Sans, sans-serif'}}>{formatPrice(i.price*i.qty)}</span>
+                </div>
+              ))}
+              <div className="border-t border-forest/10 mt-2 pt-2 flex justify-between font-semibold">
+                <span className="text-forest text-sm" style={{fontFamily:'DM Sans, sans-serif'}}>Total paid</span>
+                <span className="text-forest" style={{fontFamily:'Cormorant Garamond, serif',fontSize:'1.1rem'}}>{formatPrice(total)}</span>
+              </div>
+            </div>
+            <button onClick={onClose} className="w-full py-3.5 rounded-full text-white text-sm tracking-wide" style={{background:'#2d5a3d',fontFamily:'DM Sans, sans-serif'}}>
               Continue Shopping
             </button>
           </div>
-        </div>
-      )}
+        )}
+
+        {/* Details form */}
+        {step==='details' && (
+          <>
+            <div className="px-8 pt-8 pb-0 flex items-center justify-between">
+              <h2 className="font-serif text-forest text-2xl" style={{fontFamily:'Cormorant Garamond, serif',fontWeight:500}}>Checkout</h2>
+              <button onClick={onClose} className="text-forest/30 hover:text-forest transition-colors"><X size={20}/></button>
+            </div>
+
+            <div className="px-8 py-6 space-y-5 max-h-[75vh] overflow-y-auto">
+              {/* Order summary strip */}
+              <div className="bg-[#f9f6f1] rounded-2xl p-4 space-y-1">
+                {cart.map(i=>(
+                  <div key={i.id} className="flex justify-between text-sm">
+                    <span className="text-forest/70" style={{fontFamily:'DM Sans, sans-serif'}}>{i.name} ×{i.qty}</span>
+                    <span className="text-forest font-medium" style={{fontFamily:'DM Sans, sans-serif'}}>{formatPrice(i.price*i.qty)}</span>
+                  </div>
+                ))}
+                <div className="border-t border-forest/10 mt-2 pt-2 flex justify-between font-semibold">
+                  <span className="text-forest text-sm" style={{fontFamily:'DM Sans, sans-serif'}}>Total</span>
+                  <span className="text-forest" style={{fontFamily:'Cormorant Garamond, serif',fontSize:'1.1rem'}}>{formatPrice(total)}</span>
+                </div>
+              </div>
+
+              {/* Personal details */}
+              <div>
+                <p className="text-forest text-xs tracking-widest uppercase mb-3" style={{fontFamily:'DM Sans, sans-serif'}}>Your Details</p>
+                <div className="space-y-3">
+                  <input value={name} onChange={e=>setName(e.target.value)} placeholder="Full name"
+                    className="w-full border border-forest/20 rounded-xl px-4 py-3 text-sm text-forest placeholder:text-forest/30 focus:outline-none focus:border-forest transition-colors"
+                    style={{fontFamily:'DM Sans, sans-serif'}}/>
+                  <input value={email} onChange={e=>setEmail(e.target.value)} placeholder="Email address" type="email"
+                    className="w-full border border-forest/20 rounded-xl px-4 py-3 text-sm text-forest placeholder:text-forest/30 focus:outline-none focus:border-forest transition-colors"
+                    style={{fontFamily:'DM Sans, sans-serif'}}/>
+                  <input value={address} onChange={e=>setAddress(e.target.value)} placeholder="Delivery address"
+                    className="w-full border border-forest/20 rounded-xl px-4 py-3 text-sm text-forest placeholder:text-forest/30 focus:outline-none focus:border-forest transition-colors"
+                    style={{fontFamily:'DM Sans, sans-serif'}}/>
+                </div>
+              </div>
+
+              {/* Card details */}
+              <div>
+                <p className="text-forest text-xs tracking-widest uppercase mb-3" style={{fontFamily:'DM Sans, sans-serif'}}>Card Details</p>
+                <div className="border border-forest/20 rounded-2xl overflow-hidden">
+                  <div className="px-4 py-3 border-b border-forest/10 flex items-center gap-3">
+                    <CreditCard size={16} className="text-forest/40"/>
+                    <input
+                      value={cardNum}
+                      onChange={e=>setCardNum(formatCard(e.target.value))}
+                      placeholder="Card number"
+                      className="flex-1 text-sm text-forest placeholder:text-forest/30 focus:outline-none bg-transparent"
+                      style={{fontFamily:'DM Sans, sans-serif', letterSpacing:'0.05em'}}
+                      maxLength={19}
+                    />
+                    {cardNum.replace(/\s/g,'').length===16 && cardNum.replace(/\s/g,'')===DEMO_CARD && (
+                      <Check size={14} className="text-emerald-500"/>
+                    )}
+                  </div>
+                  <div className="flex">
+                    <input
+                      value={expiry}
+                      onChange={e=>setExpiry(formatExpiry(e.target.value))}
+                      placeholder="MM / YY"
+                      className="flex-1 px-4 py-3 text-sm text-forest placeholder:text-forest/30 focus:outline-none bg-transparent border-r border-forest/10"
+                      style={{fontFamily:'DM Sans, sans-serif'}}
+                      maxLength={5}
+                    />
+                    <input
+                      value={cvv}
+                      onChange={e=>setCvv(e.target.value.replace(/\D/g,'').slice(0,3))}
+                      placeholder="CVV"
+                      className="w-24 px-4 py-3 text-sm text-forest placeholder:text-forest/30 focus:outline-none bg-transparent"
+                      style={{fontFamily:'DM Sans, sans-serif'}}
+                      maxLength={3}
+                    />
+                  </div>
+                </div>
+                <p className="text-forest/40 text-xs mt-2 flex items-center gap-1" style={{fontFamily:'DM Sans, sans-serif'}}>
+                  <Lock size={10}/> Demo card: 4242 4242 4242 4242 · Any expiry · Any CVV
+                </p>
+              </div>
+
+              {error && (
+                <div className="bg-red-50 border border-red-200 rounded-xl px-4 py-3 text-red-600 text-sm" style={{fontFamily:'DM Sans, sans-serif'}}>
+                  {error}
+                </div>
+              )}
+
+              <button onClick={handlePay}
+                className="w-full py-4 rounded-full text-white text-sm tracking-wide flex items-center justify-center gap-2 hover:opacity-90 transition-opacity"
+                style={{background:'#2d5a3d',fontFamily:'DM Sans, sans-serif'}}>
+                <Lock size={13}/> Pay {formatPrice(total)}
+              </button>
+            </div>
+          </>
+        )}
+      </div>
     </div>
   )
 }
@@ -177,17 +300,16 @@ export default function ShopPage() {
   const [active, setActive]         = useState('All')
   const [cart, setCart]             = useState<CartItem[]>([])
   const [cartOpen, setCartOpen]     = useState(false)
+  const [checkoutOpen, setCheckoutOpen] = useState(false)
   const [adding, setAdding]         = useState<string | null>(null)
   const [added, setAdded]           = useState<string | null>(null)
   const [checking, setChecking]     = useState(false)
 
-  // Fetch products from ReeveOS backend
   useEffect(() => {
     fetch(`${API_BASE}/shop/public/${SLUG}/products`)
       .then(r => r.ok ? r.json() : null)
       .then(data => {
         const raw: Product[] = data?.products || data || []
-        // Normalise backend shape → our Product interface
         const normalised = raw
           .filter((p: any) => p.active !== false)
           .map((p: any, i: number) => ({
@@ -208,11 +330,9 @@ export default function ShopPage() {
       .finally(() => setLoading(false))
   }, [])
 
-  // Derive category list from loaded products
   const categories = ['All', ...Array.from(new Set(products.map(p => p.category)))]
   const filtered = active === 'All' ? products : products.filter(p => p.category === active)
 
-  // Add to cart — calls ReeveOS cart API then updates local state
   const addToCart = useCallback(async (product: Product) => {
     setAdding(product.id)
     try {
@@ -222,9 +342,7 @@ export default function ShopPage() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ product_id: product.id, quantity: 1 }),
       })
-    } catch {
-      // API call failed — still update local state for good UX
-    }
+    } catch { }
     setCart(prev => {
       const existing = prev.find(i => i.id === product.id)
       if (existing) return prev.map(i => i.id === product.id ? { ...i, qty: i.qty + 1 } : i)
@@ -235,36 +353,20 @@ export default function ShopPage() {
     setTimeout(() => setAdded(null), 1800)
   }, [])
 
-  // Update qty in cart (0 = remove)
   const updateCart = useCallback((id: string, qty: number) => {
     if (qty <= 0) setCart(prev => prev.filter(i => i.id !== id))
     else setCart(prev => prev.map(i => i.id === id ? { ...i, qty } : i))
   }, [])
 
-  // Checkout — send to ReeveOS checkout
-  const handleCheckout = useCallback(async () => {
-    setChecking(true)
-    try {
-      const cartId = getCartId()
-      const res = await fetch(`${API_BASE}/shop/public/${SLUG}/checkout`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          cart_id: cartId,
-          items: cart.map(i => ({ product_id: i.id, quantity: i.qty, price: i.price })),
-          total: cart.reduce((s, i) => s + i.price * i.qty, 0),
-        }),
-      })
-      if (res.ok) {
-        const data = await res.json()
-        if (data.checkout_url) { window.location.href = data.checkout_url; return }
-        if (data.payment_url)  { window.location.href = data.payment_url;  return }
-      }
-    } catch { /* fall through */ }
-    // Fallback — show order received confirmation
-    setOrderPlaced(true)
-    setChecking(false)
-  }, [cart])
+  const handleCheckout = useCallback(() => {
+    setCartOpen(false)
+    setCheckoutOpen(true)
+  }, [])
+
+  const handleOrderSuccess = useCallback((orderNum: string) => {
+    setCart([])
+    sessionStorage.removeItem('rejuvenate_cart_id')
+  }, [])
 
   const cartCount = cart.reduce((s, i) => s + i.qty, 0)
 
@@ -272,7 +374,6 @@ export default function ShopPage() {
     <main id="main-content" className="bg-cream">
       <Navigation />
 
-      {/* Floating cart button */}
       {cartCount > 0 && (
         <button
           onClick={() => setCartOpen(true)}
@@ -284,7 +385,6 @@ export default function ShopPage() {
         </button>
       )}
 
-      {/* Cart drawer */}
       {cartOpen && (
         <CartDrawer
           cart={cart}
@@ -295,7 +395,14 @@ export default function ShopPage() {
         />
       )}
 
-      {/* Hero */}
+      {checkoutOpen && (
+        <CheckoutModal
+          cart={cart}
+          onClose={() => setCheckoutOpen(false)}
+          onSuccess={handleOrderSuccess}
+        />
+      )}
+
       <section className="pt-40 pb-20 bg-cream relative overflow-hidden">
         <div className="absolute top-0 right-0 w-96 h-96 rounded-full bg-blush/40 blur-3xl -translate-y-1/2 translate-x-1/4 pointer-events-none" />
         <div className="max-w-7xl mx-auto px-6 lg:px-10">
@@ -327,7 +434,6 @@ export default function ShopPage() {
         </div>
       </section>
 
-      {/* Philosophy strip */}
       <section className="bg-forest py-12">
         <div className="max-w-7xl mx-auto px-6 lg:px-10">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
@@ -345,17 +451,14 @@ export default function ShopPage() {
         </div>
       </section>
 
-      {/* Products */}
       <section className="py-24">
         <div className="max-w-7xl mx-auto px-6 lg:px-10">
-
           {loading ? (
             <div className="flex justify-center py-20">
               <Loader2 size={28} className="animate-spin text-forest/40" />
             </div>
           ) : (
             <>
-              {/* Category filter */}
               <div className="flex flex-wrap gap-2 mb-12">
                 {categories.map((cat) => (
                   <button
@@ -377,7 +480,6 @@ export default function ShopPage() {
                 {filtered.map((product, i) => (
                   <RevealSection key={product.id} delay={i * 50}>
                     <div className="group bg-cream rounded-3xl overflow-hidden border border-forest/8 hover:shadow-xl transition-all duration-500 hover:-translate-y-1">
-                      {/* Product image / colour swatch */}
                       <div
                         className="h-56 flex items-center justify-center relative overflow-hidden"
                         style={{ background: product.color || '#F0D9D0' }}
@@ -395,8 +497,6 @@ export default function ShopPage() {
                           </div>
                         )}
                       </div>
-
-                      {/* Card body */}
                       <div className="p-6">
                         <p className="text-rose-gold text-xs tracking-widest uppercase mb-1" style={{ fontFamily: 'DM Sans, sans-serif' }}>
                           {product.range || product.category}
@@ -436,7 +536,6 @@ export default function ShopPage() {
         </div>
       </section>
 
-      {/* Amatus brand story */}
       <section className="py-24 bg-cream-dark">
         <div className="max-w-5xl mx-auto px-6 lg:px-10">
           <RevealSection>

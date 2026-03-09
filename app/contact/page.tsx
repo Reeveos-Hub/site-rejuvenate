@@ -59,7 +59,7 @@ export default function ContactPage() {
               </div>
               <div className="flex flex-col gap-4">
                 <a
-                  href="https://www.fresha.com/book-now/rejuvenate-skin-experts-8rz0nvmk/services"
+                  href="https://portal.rezvo.app/book/rejuvenate-skin-experts"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex items-center gap-3 bg-rose-gold text-forest px-8 py-5 rounded-2xl text-base font-medium hover:bg-rose-gold-light transition-all duration-300 hover:scale-[1.02] group"

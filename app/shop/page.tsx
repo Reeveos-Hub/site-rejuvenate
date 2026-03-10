@@ -14,15 +14,15 @@ interface Product { id:string; name:string; description:string; price:number; ca
 interface CartItem extends Product { qty:number }
 
 const FALLBACK_PRODUCTS: Product[] = [
-  { id:'fp1', name:'Amatus Gentle 3-Step Routine', description:'Cleanser, hydrating serum and moisturiser formulated for sensitive, reactive skin types.', price:189, category:'Amatus Skincare', range:'Amatus Skincare', image_url:'/ecomwebdemos/rejuvenate-website/images/product-peelieve.jpg', badge:'Bestseller', color:'#F0D9D0', stock:99 },
-  { id:'fp2', name:'Amatus Complex 3-Step Routine', description:'Triple-action formula combining RF energy with nano-needling for deeper collagen remodelling.', price:188.95, category:'Amatus Skincare', range:'Amatus Skincare', image_url:'/ecomwebdemos/rejuvenate-website/images/product-skin-transformation-duo.png', badge:null, color:'#E8E0D0', stock:99 },
-  { id:'fp3', name:'Amatus Complex Daily Set', description:'The daily set for maximum results — combines our AM brightening serum with PM repair complex.', price:210, category:'Amatus Skincare', range:'Amatus Skincare', image_url:'/ecomwebdemos/rejuvenate-website/images/product-ultimate-glow.png', badge:'New', color:'#DDE8DD', stock:99 },
-  { id:'fp4', name:'Amatus Complex 1 Serum', description:'Single serum precision — high-potency Vitamin C derivative for targeted pigmentation correction.', price:95, category:'Amatus Skincare', range:'Amatus Skincare', image_url:'/ecomwebdemos/rejuvenate-website/images/product-dark-spot-solutions.png', badge:null, color:'#D9D0E8', stock:99 },
-  { id:'fp5', name:'Amatus Complex Moisturiser', description:'Barrier-repairing moisturiser with ceramides, niacinamide and squalane. Fragrance-free.', price:85, category:'Amatus Skincare', range:'Amatus Skincare', image_url:'/ecomwebdemos/rejuvenate-website/images/product-peelieve-moisturiser.jpg', badge:null, color:'#E8D9D0', stock:99 },
-  { id:'fp6', name:'Amatus Gentle 1 Cleanser', description:'Hydrating gel cleanser. Removes makeup and impurities without disrupting the skin barrier.', price:62, category:'Amatus Skincare', range:'Amatus Skincare', image_url:'/ecomwebdemos/rejuvenate-website/images/product-sensitive-skin-rescue.png', badge:null, color:'#D0E0E8', stock:99 },
-  { id:'fp7', name:'Dermalogica Daily Microfoliant', description:'Iconic enzyme powder exfoliant. Brightens, smooths and refines skin texture with daily use.', price:72, category:'Dermalogica', range:'Dermalogica', image_url:'/ecomwebdemos/rejuvenate-website/images/product-brightness-boosters.png', badge:'Clinic Fave', color:'#E0D9E8', stock:99 },
-  { id:'fp8', name:'Dermalogica AGE Smart Serum', description:'Peptide-rich anti-ageing serum that targets fine lines, loss of firmness and uneven tone.', price:98, category:'Dermalogica', range:'Dermalogica', image_url:'/ecomwebdemos/rejuvenate-website/images/product-aging-solutions.png', badge:null, color:'#F0D9D0', stock:99 },
-  { id:'fp9', name:'Dermalogica Skin Smoothing Cream', description:'Rich moisturiser for dry, dehydrated skin. Strengthens the moisture barrier over time.', price:65, category:'Dermalogica', range:'Dermalogica', image_url:'/ecomwebdemos/rejuvenate-website/images/product-hydration.png', badge:null, color:'#DDE8DD', stock:99 },
+  { id:'fp1', name:'Amatus Gentle 3-Step Routine', description:'Cleanser, hydrating serum and moisturiser formulated for sensitive, reactive skin types.', price:189, category:'Amatus Skincare', range:'Amatus Skincare', image_url:'/ecomwebdemos/rejuvenate-website/images/products/amatus-gentle-routine.jpg', badge:'Bestseller', color:'#F0D9D0', stock:99 },
+  { id:'fp2', name:'Amatus Complex 3-Step Routine', description:'Triple-action formula combining RF energy with nano-needling for deeper collagen remodelling.', price:188.95, category:'Amatus Skincare', range:'Amatus Skincare', image_url:'/ecomwebdemos/rejuvenate-website/images/products/amatus-complex-routine.png', badge:null, color:'#E8E0D0', stock:99 },
+  { id:'fp3', name:'Amatus Complex Daily Set', description:'The daily set for maximum results — combines our AM brightening serum with PM repair complex.', price:210, category:'Amatus Skincare', range:'Amatus Skincare', image_url:'/ecomwebdemos/rejuvenate-website/images/products/amatus-complex-daily.png', badge:'New', color:'#DDE8DD', stock:99 },
+  { id:'fp4', name:'Amatus Complex 1 Serum', description:'Single serum precision — high-potency Vitamin C derivative for targeted pigmentation correction.', price:95, category:'Amatus Skincare', range:'Amatus Skincare', image_url:'/ecomwebdemos/rejuvenate-website/images/products/amatus-complex-serum.png', badge:null, color:'#D9D0E8', stock:99 },
+  { id:'fp5', name:'Amatus Complex Moisturiser', description:'Barrier-repairing moisturiser with ceramides, niacinamide and squalane. Fragrance-free.', price:85, category:'Amatus Skincare', range:'Amatus Skincare', image_url:'/ecomwebdemos/rejuvenate-website/images/products/amatus-complex-moisturiser.png', badge:null, color:'#E8D9D0', stock:99 },
+  { id:'fp6', name:'Amatus Gentle 1 Cleanser', description:'Hydrating gel cleanser. Removes makeup and impurities without disrupting the skin barrier.', price:62, category:'Amatus Skincare', range:'Amatus Skincare', image_url:'/ecomwebdemos/rejuvenate-website/images/products/amatus-gentle-cleanser.png', badge:null, color:'#D0E0E8', stock:99 },
+  { id:'fp7', name:'Dermalogica Daily Microfoliant', description:'Iconic enzyme powder exfoliant. Brightens, smooths and refines skin texture with daily use.', price:72, category:'Dermalogica', range:'Dermalogica', image_url:'/ecomwebdemos/rejuvenate-website/images/products/dermalogica-microfoliant.png', badge:'Clinic Fave', color:'#E0D9E8', stock:99 },
+  { id:'fp8', name:'Dermalogica AGE Smart Serum', description:'Peptide-rich anti-ageing serum that targets fine lines, loss of firmness and uneven tone.', price:98, category:'Dermalogica', range:'Dermalogica', image_url:'/ecomwebdemos/rejuvenate-website/images/products/dermalogica-age-smart.png', badge:null, color:'#F0D9D0', stock:99 },
+  { id:'fp9', name:'Dermalogica Skin Smoothing Cream', description:'Rich moisturiser for dry, dehydrated skin. Strengthens the moisture barrier over time.', price:65, category:'Dermalogica', range:'Dermalogica', image_url:'/ecomwebdemos/rejuvenate-website/images/products/dermalogica-smoothing-cream.png', badge:null, color:'#DDE8DD', stock:99 },
 ]
 
 function formatPrice(p:number){ return '£'+p.toFixed(2) }
@@ -393,7 +393,7 @@ export default function ShopPage() {
             price:       typeof p.price === 'number' ? p.price : parseFloat(p.price || '0'),
             category:    p.category || 'Other',
             range:       p.range || p.category || '',
-            image_url:   p.image_url || null,
+            image_url:   p.image_url || FALLBACK_PRODUCTS.find(fp => fp.name.toLowerCase() === (p.name||'').toLowerCase())?.image_url || null,
             badge:       p.badge || null,
             color:       p.color || CARD_COLORS[i % CARD_COLORS.length],
             stock:       p.stock ?? 99,
@@ -559,7 +559,7 @@ export default function ShopPage() {
                           </span>
                         )}
                         {product.image_url ? (
-                          <img src={product.image_url} alt={product.name} className="w-full h-full object-cover" loading="lazy" />
+                          <img src={product.image_url} alt={product.name} className="w-full h-full object-contain p-4" loading="lazy" />
                         ) : (
                           <div className="text-forest/20 text-sm text-center" style={{ fontFamily: 'DM Sans, sans-serif' }}>
                             <ShoppingBag size={32} className="mx-auto mb-2 opacity-30" />

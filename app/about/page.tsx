@@ -185,17 +185,17 @@ export default function AboutPage() {
             </h2>
           </RevealSection>
 
-            <div className="grid sm:grid-cols-2 gap-8 md:gap-12">
+            <div className="grid sm:grid-cols-2 gap-8 md:gap-12 max-w-4xl mx-auto">
               {team.map((member, i) => (
                 <RevealSection key={member.name} delay={i * 100}>
-                  <div className="group">
-                    <div className="overflow-hidden rounded-3xl mb-6 aspect-[3/4] max-h-[500px] relative">
+                  <div className="group flex flex-col items-center text-center">
+                    <div className="overflow-hidden rounded-3xl mb-6 w-full aspect-[3/4] relative" style={{ maxHeight: '500px' }}>
                         <img
                               src={i === 0
                                 ? '/ecomwebdemos/rejuvenate-website/images/team-natalie.jpg'
                                 : '/ecomwebdemos/rejuvenate-website/images/team-hero.jpg'}
                               alt={member.name}
-                              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                              className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-700"
                             />
                       <div className="absolute inset-0 bg-gradient-to-t from-forest/20 to-transparent" />
                     </div>

@@ -175,7 +175,7 @@ export default function HomePage() {
                 }}
               >
                 <img
-                  src="/ecomwebdemos/rejuvenate-website/images/team-hero.jpg"
+                  src="/ecomwebdemos/rejuvenate-website/images/home-facial-treatment.jpg"
                   alt="Premium skin treatment at Rejuvenate Skin Experts Cardiff"
                   className="w-full h-full object-cover"
                 />

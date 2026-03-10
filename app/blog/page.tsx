@@ -31,6 +31,7 @@ const posts = [
     color: '#F0D9D0',
     featured: true,
     slug: 'sensitive-skin-truth',
+    img: '/ecomwebdemos/rejuvenate-website/images/blog-sensitive-skin.jpg',
   },
   {
     category: 'AI Skincare',
@@ -41,6 +42,7 @@ const posts = [
     color: '#EDE6D8',
     featured: false,
     slug: 'ai-skin-consultation',
+    img: '/ecomwebdemos/rejuvenate-website/images/blog-ai-consultation.jpg',
   },
   {
     category: 'Rosacea',
@@ -51,6 +53,7 @@ const posts = [
     color: '#E8E0D0',
     featured: false,
     slug: 'rosacea-rf-microneedling',
+    img: '/ecomwebdemos/rejuvenate-website/images/blog-rosacea.png',
   },
   {
     category: 'Microneedling',
@@ -61,6 +64,7 @@ const posts = [
     color: '#F5F0E8',
     featured: false,
     slug: 'microneedling-acne-scarring',
+    img: '/ecomwebdemos/rejuvenate-website/images/blog-nutrition.png',
   },
   {
     category: 'Lymphatic',
@@ -71,6 +75,7 @@ const posts = [
     color: '#F0D9D0',
     featured: false,
     slug: 'lymphatic-drainage-glow',
+    img: '/ecomwebdemos/rejuvenate-website/images/blog-menopause.jpg',
   },
 ]
 
@@ -112,9 +117,7 @@ export default function BlogPage() {
                   className="rounded-3xl overflow-hidden"
                   style={{ height: '420px', background: featured.color }}
                 >
-                  <div className="w-full h-full flex items-center justify-center text-forest/20 text-sm group-hover:scale-105 transition-transform duration-700" style={{ fontFamily: 'DM Sans, sans-serif' }}>
-                    Featured Article Image
-                  </div>
+                  <img src={featured.img} alt={featured.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
                 </div>
                 <div className="lg:pl-8">
                   <span className="bg-forest text-cream text-xs px-3 py-1 rounded-full inline-block mb-4" style={{ fontFamily: 'DM Sans, sans-serif' }}>Featured</span>
@@ -150,9 +153,7 @@ export default function BlogPage() {
                     className="rounded-3xl overflow-hidden mb-4"
                     style={{ height: '220px', background: post.color }}
                   >
-                    <div className="w-full h-full flex items-center justify-center text-forest/20 text-sm group-hover:scale-105 transition-transform duration-500" style={{ fontFamily: 'DM Sans, sans-serif' }}>
-                      Article Image
-                    </div>
+                    <img src={(post as any).img} alt={post.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
                   </div>
                   <p className="text-rose-gold text-xs tracking-widest uppercase mb-2" style={{ fontFamily: 'DM Sans, sans-serif' }}>{post.category} · {post.date}</p>
                   <h3

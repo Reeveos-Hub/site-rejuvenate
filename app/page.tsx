@@ -805,7 +805,7 @@ export default function HomePage() {
                 range: 'Gentle Range',
                 desc: 'Hydration and barrier repair for sensitive and dry skin types.',
                 price: '£189.00',
-                img: '/ecomwebdemos/rejuvenate-website/images/peelieve.jpg',
+                img: '/ecomwebdemos/rejuvenate-website/images/product-peelieve.jpg',
                 badge: 'Bestseller',
               },
               {
@@ -813,7 +813,7 @@ export default function HomePage() {
                 range: 'Complex Range',
                 desc: 'Targets acne, pigmentation, and aging with active acids and peptides.',
                 price: '£188.95',
-                img: '/ecomwebdemos/rejuvenate-website/images/peelieve-moisturiser.jpg',
+                img: '/ecomwebdemos/rejuvenate-website/images/product-peelieve-moisturiser.jpg',
                 badge: 'Advanced',
               },
               {
@@ -821,7 +821,7 @@ export default function HomePage() {
                 range: 'Amatus Signature',
                 desc: 'Peptides, niacinamide & hyaluronic acid for fine lines and radiance.',
                 price: '£70.00',
-                img: '/ecomwebdemos/rejuvenate-website/images/peelieve.jpg',
+                img: '/ecomwebdemos/rejuvenate-website/images/product-peelieve.jpg',
                 badge: 'New',
               },
               {

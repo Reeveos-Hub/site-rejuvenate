@@ -61,7 +61,7 @@ const treatments = [
     description: 'The standard microneedling protocol enhanced with a targeted hydration serum infusion. Perfect for dehydrated, dull skin or clients wanting amplified results from each session.',
     suitable: 'Dehydrated, dull, or ageing skin',
     color: '#EDE6D8',
-    img: '/ecomwebdemos/rejuvenate-website/images/treatment-microneedling.png',
+    img: '/ecomwebdemos/rejuvenate-website/images/treatment-microneedling-2.png',
     badge: null,
   },
   {
@@ -75,7 +75,7 @@ const treatments = [
     description: 'Exosome boosters — tiny cell-signalling molecules — are delivered directly into the dermis via microneedling channels. This amplifies the skin\'s natural regenerative response for exceptional results with anti-ageing, redness reduction, and healing.',
     suitable: 'Redness, scarring, anti-ageing, sensitive post-procedure skin',
     color: '#EDE6D8',
-    img: '/ecomwebdemos/rejuvenate-website/images/treatment-microneedling.png',
+    img: '/ecomwebdemos/rejuvenate-website/images/treatment-exosome-thumb.jpg',
     badge: 'New Technology',
   },
   {
@@ -131,6 +131,7 @@ const treatments = [
     description: 'Professional-grade AHA and BHA peels tailored to your skin concern. From superficial brightening peels to deeper resurfacing treatments, each peel is chosen based on your Rejuvenate skin consultation.',
     suitable: 'Pigmentation, congestion, dullness, fine lines',
     color: '#EDE6D8',
+    img: '/ecomwebdemos/rejuvenate-website/images/treatment-chemical-peel.png',
     badge: null,
   },
   {
@@ -144,6 +145,7 @@ const treatments = [
     description: 'When you need results fast. An express lymphatic facial for instant radiance — reduces puffiness, brightens the complexion, and gives an immediate lifted effect. Perfect pre-event or as monthly maintenance.',
     suitable: 'All skin types',
     color: '#F0D9D0',
+    img: '/ecomwebdemos/rejuvenate-website/images/treatment-lymphatic-home.jpg',
     badge: 'No Downtime',
   },
   {
@@ -157,6 +159,7 @@ const treatments = [
     description: 'Using the Zemits AI Skin Scanner, we analyse 12 skin concerns including hydration, sebum levels, wrinkles, pigmentation, and pore size. £40 is fully redeemable against your first treatment. The smart starting point for your skin journey.',
     suitable: 'Anyone starting their skin journey or wanting a full analysis',
     color: '#F5F0E8',
+    img: '/ecomwebdemos/rejuvenate-website/images/gallery-treatment-room.jpg',
     badge: 'Start Here',
   },
   {
@@ -170,6 +173,7 @@ const treatments = [
     description: 'Exosomes delivered into the scalp to stimulate dormant hair follicles and promote regrowth. A cutting-edge, non-surgical treatment for thinning hair and hair loss.',
     suitable: 'Hair thinning, early-stage hair loss',
     color: '#E8E0D0',
+    img: '/ecomwebdemos/rejuvenate-website/images/treatment-exosome-hair.jpg',
     badge: 'Advanced',
   },
 ]

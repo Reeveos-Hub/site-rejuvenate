@@ -175,7 +175,7 @@ export default function HomePage() {
                 }}
               >
                 <img
-                  src="/ecomwebdemos/rejuvenate-website/images/home-facial-treatment.jpg"
+                  src="/images/home-facial-treatment.jpg"
                   alt="Premium skin treatment at Rejuvenate Skin Experts Cardiff"
                   className="w-full h-full object-cover"
                 />
@@ -265,7 +265,7 @@ export default function HomePage() {
                       }}
                     >
                       <img
-                        src="/ecomwebdemos/rejuvenate-website/images/treatment-lymphatic.jpg"
+                        src="/images/treatment-lymphatic.jpg"
                         alt="Luxury Lymphatic Lift Facial"
                       className="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
                     />
@@ -334,7 +334,7 @@ export default function HomePage() {
                       }}
                     >
                       <img
-                        src="/ecomwebdemos/rejuvenate-website/images/treatment-microneedling.png"
+                        src="/images/treatment-microneedling.png"
                         alt="Microneedling Facial Cardiff"
                         className="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
                       />
@@ -355,7 +355,7 @@ export default function HomePage() {
                     }}
                   >
                     <img
-                      src="/ecomwebdemos/rejuvenate-website/images/treatment-rf-face.jpg"
+                      src="/images/treatment-rf-face.jpg"
                       alt="RF Microneedling Cardiff"
                       className="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
                     />
@@ -592,10 +592,10 @@ export default function HomePage() {
 
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
               {[
-                { name: 'Sian', concern: 'Active Acne Scarring', plan: '6 treatments · 20 weeks', img: '/ecomwebdemos/rejuvenate-website/images/results-sian.png' },
-              { name: 'Katie', concern: 'Rosacea Congestion', plan: '8 treatments · 20 weeks', img: '/ecomwebdemos/rejuvenate-website/images/results-katie.jpg' },
-              { name: 'Grace', concern: 'Hormonal Acne', plan: '3 treatments · 6 weeks', img: '/ecomwebdemos/rejuvenate-website/images/results-grace.jpg' },
-              { name: 'Sophie', concern: 'Uneven Complexion', plan: '3 treatments · 10 weeks', img: '/ecomwebdemos/rejuvenate-website/images/results-sophie.jpg' },
+                { name: 'Sian', concern: 'Active Acne Scarring', plan: '6 treatments · 20 weeks', img: '/images/results-sian.png' },
+              { name: 'Katie', concern: 'Rosacea Congestion', plan: '8 treatments · 20 weeks', img: '/images/results-katie.jpg' },
+              { name: 'Grace', concern: 'Hormonal Acne', plan: '3 treatments · 6 weeks', img: '/images/results-grace.jpg' },
+              { name: 'Sophie', concern: 'Uneven Complexion', plan: '3 treatments · 10 weeks', img: '/images/results-sophie.jpg' },
             ].map((client, i) => (
               <RevealSection key={client.name} delay={i * 80}>
                 <div className="group cursor-pointer">
@@ -652,7 +652,7 @@ export default function HomePage() {
                   }}
                 >
                   <img
-                    src="/ecomwebdemos/rejuvenate-website/images/team-hero.jpg"
+                    src="/images/team-hero.jpg"
                     alt="Natalie and Grace - Rejuvenate Skin Experts"
                     className="w-full h-full object-cover object-top"
                   />
@@ -805,7 +805,7 @@ export default function HomePage() {
                 range: 'Gentle Range',
                 desc: 'Hydration and barrier repair for sensitive and dry skin types.',
                 price: '£189.00',
-                img: '/ecomwebdemos/rejuvenate-website/images/product-peelieve.jpg',
+                img: '/images/product-peelieve.jpg',
                 badge: 'Bestseller',
               },
               {
@@ -813,7 +813,7 @@ export default function HomePage() {
                 range: 'Complex Range',
                 desc: 'Targets acne, pigmentation, and aging with active acids and peptides.',
                 price: '£188.95',
-                img: '/ecomwebdemos/rejuvenate-website/images/product-peelieve-moisturiser.jpg',
+                img: '/images/product-peelieve-moisturiser.jpg',
                 badge: 'Advanced',
               },
               {
@@ -821,7 +821,7 @@ export default function HomePage() {
                 range: 'Amatus Signature',
                 desc: 'Peptides, niacinamide & hyaluronic acid for fine lines and radiance.',
                 price: '£70.00',
-                img: '/ecomwebdemos/rejuvenate-website/images/product-peelieve.jpg',
+                img: '/images/product-peelieve.jpg',
                 badge: 'New',
               },
               {
@@ -829,7 +829,7 @@ export default function HomePage() {
                 range: 'Dermalogica',
                 desc: 'Professional-grade skincare. As used in our clinic treatments.',
                 price: 'From £28',
-                img: '/ecomwebdemos/rejuvenate-website/images/dermalogica-banner.jpg',
+                img: '/images/dermalogica-banner.jpg',
                 badge: 'Partner Brand',
               },
             ].map((product, i) => (
@@ -1018,7 +1018,7 @@ export default function HomePage() {
               <div className="space-y-4">
                 <div className="rounded-3xl overflow-hidden" style={{ height: '220px' }}>
                   <img
-                    src="/ecomwebdemos/rejuvenate-website/images/clinic-foyer.jpg"
+                    src="/images/clinic-foyer.jpg"
                     alt="Rejuvenate Skin Experts clinic interior, Cardiff"
                     className="w-full h-full object-cover"
                   />

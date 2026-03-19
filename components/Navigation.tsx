@@ -62,7 +62,7 @@ export default function Navigation({ darkHero = false }: { darkHero?: boolean })
           {/* Logo — CSS filter controls dark/light version */}
           <Link href="/" className="flex items-center gap-3 group">
             <img
-              src="/ecomwebdemos/rejuvenate-website/images/logo.png"
+              src="/images/logo.png"
               alt="Rejuvenate Skin Experts"
               className="h-10 w-auto transition-all duration-500"
               style={{

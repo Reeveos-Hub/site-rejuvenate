@@ -92,7 +92,7 @@ export default function AboutPage() {
                   }}
                 >
                         <img
-                          src="/ecomwebdemos/rejuvenate-website/images/hero-facial.jpg"
+                          src="/images/hero-facial.jpg"
                           alt="Natalie Price and Grace Wing - The Rejuvenate Skin Experts team"
                         className="w-full h-full object-cover"
                       />
@@ -156,10 +156,10 @@ export default function AboutPage() {
             </RevealSection>
             <div className="grid grid-cols-2 gap-4">
               {[
-                { src: '/ecomwebdemos/rejuvenate-website/images/clinic-foyer.jpg', alt: 'Rejuvenate clinic foyer in Cardiff' },
-                { src: '/ecomwebdemos/rejuvenate-website/images/gallery-treatment-1.jpg', alt: 'Rejuvenate treatment room' },
-                { src: '/ecomwebdemos/rejuvenate-website/images/treatment-microneedling.png', alt: 'Rejuvenate skin clinic interior' },
-                { src: '/ecomwebdemos/rejuvenate-website/images/gallery-treatment-2.jpg', alt: 'Rejuvenate clinic treatment area' },
+                { src: '/images/clinic-foyer.jpg', alt: 'Rejuvenate clinic foyer in Cardiff' },
+                { src: '/images/gallery-treatment-1.jpg', alt: 'Rejuvenate treatment room' },
+                { src: '/images/treatment-microneedling.png', alt: 'Rejuvenate skin clinic interior' },
+                { src: '/images/gallery-treatment-2.jpg', alt: 'Rejuvenate clinic treatment area' },
               ].map((img, i) => (
                 <RevealSection key={i} delay={i * 80}>
                   <div className="overflow-hidden rounded-2xl aspect-square">
@@ -192,8 +192,8 @@ export default function AboutPage() {
                     <div className="overflow-hidden rounded-3xl mb-6 w-full aspect-[3/4] relative" style={{ maxHeight: '500px' }}>
                         <img
                               src={i === 0
-                                ? '/ecomwebdemos/rejuvenate-website/images/team-natalie.jpg'
-                                : '/ecomwebdemos/rejuvenate-website/images/team-hero.jpg'}
+                                ? '/images/team-natalie.jpg'
+                                : '/images/team-hero.jpg'}
                               alt={member.name}
                               className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-700"
                             />

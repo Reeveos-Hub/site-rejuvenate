@@ -31,7 +31,7 @@ const posts = [
     color: '#F0D9D0',
     featured: true,
     slug: 'sensitive-skin-truth',
-    img: '/ecomwebdemos/rejuvenate-website/images/blog-sensitive-skin.jpg',
+    img: '/images/blog-sensitive-skin.jpg',
   },
   {
     category: 'AI Skincare',
@@ -42,7 +42,7 @@ const posts = [
     color: '#EDE6D8',
     featured: false,
     slug: 'ai-skin-consultation',
-    img: '/ecomwebdemos/rejuvenate-website/images/blog-ai-consultation.jpg',
+    img: '/images/blog-ai-consultation.jpg',
   },
   {
     category: 'Rosacea',
@@ -53,7 +53,7 @@ const posts = [
     color: '#E8E0D0',
     featured: false,
     slug: 'rosacea-rf-microneedling',
-    img: '/ecomwebdemos/rejuvenate-website/images/blog-rosacea.png',
+    img: '/images/blog-rosacea.png',
   },
   {
     category: 'Microneedling',
@@ -64,7 +64,7 @@ const posts = [
     color: '#F5F0E8',
     featured: false,
     slug: 'microneedling-acne-scarring',
-    img: '/ecomwebdemos/rejuvenate-website/images/blog-nutrition.png',
+    img: '/images/blog-nutrition.png',
   },
   {
     category: 'Lymphatic',
@@ -75,7 +75,7 @@ const posts = [
     color: '#F0D9D0',
     featured: false,
     slug: 'lymphatic-drainage-glow',
-    img: '/ecomwebdemos/rejuvenate-website/images/blog-menopause.jpg',
+    img: '/images/blog-menopause.jpg',
   },
 ]
 
